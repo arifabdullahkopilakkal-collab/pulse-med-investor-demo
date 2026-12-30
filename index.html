@@ -1355,12 +1355,31 @@
     .accent-top-rose { border-top: 3px solid #e11d48; }
     .accent-top-teal { border-top: 3px solid #0f9b8e; }
     .accent-top-emerald { border-top: 3px solid #059669; }
+    .accent-top-purple { border-top: 3px solid #7c3aed; }
+    .accent-top-blue { border-top: 3px solid #0284c7; }
+    .text-purple-500 { color: #7c3aed; }
+    .text-blue-500 { color: #0284c7; }
+    html[data-theme="dark"] .text-purple-500 { color: #c4b5fd; }
+    html[data-theme="dark"] .text-blue-500 { color: #38bdf8; }
     .bar-grad-teal { background: linear-gradient(90deg, #0b6b68 0%, #14b8a6 100%); }
     .bar-grad-emerald { background: linear-gradient(90deg, #047857 0%, #34d399 100%); }
     .bar-grad-sky { background: linear-gradient(90deg, #0369a1 0%, #38bdf8 100%); }
     .bar-grad-amber { background: linear-gradient(90deg, #b45309 0%, #fbbf24 100%); }
     .bar-grad-violet { background: linear-gradient(90deg, #6d28d9 0%, #a78bfa 100%); }
     .bar-grad-rose { background: linear-gradient(90deg, #be123c 0%, #fb7185 100%); }
+    .bar-grad-cyan { background: linear-gradient(90deg, #0891b2 0%, #22d3ee 100%); }
+    .bar-grad-indigo { background: linear-gradient(90deg, #4f46e5 0%, #818cf8 100%); }
+    .phase5-hero {
+      background-color: var(--card);
+      background-image:
+        radial-gradient(560px 240px at 0% 0%, rgba(109, 40, 217, 0.13), transparent 68%),
+        radial-gradient(520px 240px at 100% 10%, rgba(15, 155, 142, 0.15), transparent 66%);
+    }
+    html[data-theme="dark"] .phase5-hero {
+      background-image:
+        radial-gradient(560px 240px at 0% 0%, rgba(139, 92, 246, 0.20), transparent 68%),
+        radial-gradient(520px 240px at 100% 10%, rgba(45, 212, 191, 0.17), transparent 66%);
+    }
     .fade-in { animation: fadeIn 0.22s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) {
@@ -1417,6 +1436,13 @@
               <span>
                 <span class="block text-xs font-bold text-[var(--foreground)]">Medical Care (Tourism)</span>
                 <span class="block text-xs text-[var(--muted-foreground)]">India-inbound NABH/JCI directory</span>
+              </span>
+            </button>
+            <button type="button" onclick="navigate('phase5'); closeMoreMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[var(--background)] transition-colors cursor-pointer flex items-start gap-2.5">
+              <span class="text-xs font-bold px-1.5 py-0.5 rounded purple-soft border mt-0.5">P5</span>
+              <span>
+                <span class="block text-xs font-bold text-[var(--foreground)]">Telemedicine &amp; Dedicated R&amp;D</span>
+                <span class="block text-xs text-[var(--muted-foreground)]">Post-Phase 4 e-Rx &amp; RWD engine</span>
               </span>
             </button>
             <button type="button" onclick="navigate('trust'); closeMoreMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[var(--background)] transition-colors cursor-pointer flex items-start gap-2.5">
@@ -1523,6 +1549,10 @@
       quizAnswers: {},
       activeDiscussionId: 'd1',
       tourIndex: -1,
+      phase5Jurisdiction: 'IN',
+      phase5RwdConsent: true,
+      phase5CompareMode: 'dedicated',
+      phase5SimLog: [],
       unitEcon: {
         creators: 10000,
         ticketInr: 250,
@@ -1534,7 +1564,10 @@
         tourGuides: 1000,
         guideFeeInr: 100,
         tourismCommissionInr: 0,
-        isolatedAdsInr: 0
+        isolatedAdsInr: 0,
+        telemedConsults: 0,
+        telemedFeeInr: 150,
+        rndPartnershipInr: 0
       },
       posts: [
         {
@@ -1895,12 +1928,13 @@
     ];
 
     const TOUR_STEPS = [
-      { route: 'pitch', title: '1. The Thesis & Unit Economics', body: 'PULSE Med unifies verified clinical networking, ad-free drug/R&D safety feeds, 19-subject medical education, and neutral India-inbound care discovery. Scroll below to test the illustrative unit-economics sandbox.' },
+      { route: 'pitch', title: '1. The Thesis, Unit Economics & Phase 5 Horizon', body: 'PULSE Med unifies verified clinical networking, ad-free drug/R&D safety feeds, 19-subject education, and India-inbound care — scaling post-Phase 4 into Global Telemedicine with e-Prescriptions and a Dedicated R&D Wing. Test the "+ Phase 5 Telemed & R&D" preset in the sandbox below.' },
       { route: 'feed', title: '2. Authentic Provenance Feed', body: 'Toggle between Clinician and Public lenses, notice 3★ verified vs neutral 1★ self-declared badges, and open the Composer to test the mandatory Clinical Case de-identification gate.' },
       { route: 'profile', title: '3. Interactive Verification Gate', body: 'Switch between 0★, 1★, and 3★ tiers to watch clinical badges & session hosting lock/unlock across the app. Try entering a 12-digit Aadhaar number — it is rejected (UIDAI OVSE hygiene).' },
       { route: 'research', title: '4. AI-Drafted R&D Translation Gate', body: 'Auto-ingested literature generates plain-language drafts labeled "Pending 3★ Review" until an approved clinician signs off — zero hallucinated unreviewed advice.' },
       { route: 'drugs', title: '5. Strictly Ad-Free Drug Safety Feed', body: 'Zero pharma sponsorship inside Drug Safety & R&D. Filter by India (CDSCO/PvPI), US FDA, WHO, UK MHRA, or EU EMA — with exact lot/batch targeting and official ADR portal linkouts.' },
-      { route: 'care', title: '6. India-Inbound Care & Grievance Desk', body: 'Neutral hospital directory with campus-scoped NABH/JCI badges and indicative pricing — no visa guarantees or escrow. Use More → Trust & Grievance Desk to file a live IT Rules 2026 SLA ticket.' }
+      { route: 'care', title: '6. India-Inbound Care & Grievance Desk', body: 'Neutral hospital directory with campus-scoped NABH/JCI badges and indicative pricing — no visa guarantees or escrow. Use More → Trust & Grievance Desk to file a live IT Rules 2026 SLA ticket.' },
+      { route: 'phase5', title: '7. Phase 5: Global Telemedicine, e-Rx & Dedicated R&D', body: 'Post-Phase 4 expansion integrates global telemedicine with compliant e-prescriptions to accelerate revenue, while consented de-identified clinical data powers a Dedicated R&D Wing — transforming the community landscape and enabling international-level competition.' }
     ];
 
     const SLA_MAP = {
@@ -1954,7 +1988,7 @@
     // NAVIGATION & CHROME
     // =========================================================================
     function renderNav() {
-      const isMore = ['research', 'drugs', 'care', 'trust'].includes(state.route);
+      const isMore = ['research', 'drugs', 'care', 'phase5', 'trust'].includes(state.route);
       const desktop = document.getElementById('primary-nav');
       desktop.innerHTML = PRIMARY_TABS.map(t => {
         const active = !isMore && state.route === t.key;
@@ -1962,7 +1996,7 @@
       }).join('');
 
       const mobile = document.getElementById('mobile-nav');
-      const allMobile = [...PRIMARY_TABS, { key: 'research', label: 'R&D' }, { key: 'drugs', label: 'Drugs' }, { key: 'care', label: 'Care' }, { key: 'trust', label: 'Trust' }];
+      const allMobile = [...PRIMARY_TABS, { key: 'research', label: 'R&D' }, { key: 'drugs', label: 'Drugs' }, { key: 'care', label: 'Care' }, { key: 'phase5', label: 'Phase 5' }, { key: 'trust', label: 'Trust' }];
       mobile.innerHTML = allMobile.map(t => {
         const active = state.route === t.key;
         return `<button type="button" onclick="navigate('${t.key}')" class="px-3 py-1 rounded-full text-xs font-semibold shrink-0 cursor-pointer border ${active ? 'brand-bg text-white border-transparent' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">${t.label}</button>`;
@@ -1971,7 +2005,7 @@
       const moreBtn = document.getElementById('more-btn');
       const moreLbl = document.getElementById('more-btn-label');
       if (isMore) {
-        moreLbl.textContent = { research: 'R&D Hub', drugs: 'Drugs', care: 'Care', trust: 'Trust' }[state.route];
+        moreLbl.textContent = { research: 'R&D Hub', drugs: 'Drugs', care: 'Care', phase5: 'Phase 5', trust: 'Trust' }[state.route];
         moreBtn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold brand-bg text-white border border-transparent cursor-pointer';
       } else {
         moreLbl.textContent = 'More';
@@ -2080,6 +2114,7 @@
         research: viewResearch,
         drugs: viewDrugs,
         care: viewCare,
+        phase5: viewPhase5,
         trust: viewTrust
       };
       root.innerHTML = `<div class="fade-in space-y-5">${(map[state.route] || viewPitch)()}</div>`;
@@ -2101,12 +2136,13 @@
               The verified medical commons connecting <span class="brand-gradient-text">clinicians, research &amp; people</span> worldwide.
             </h1>
             <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
-              PULSE Med replaces fragmented social feeds and unverified health advice with a single trust-gated platform uniting authentic clinician networking, strictly ad-free drug &amp; R&amp;D alerts, 19-subject medical education, and neutral India-inbound medical care discovery.
+              PULSE Med replaces fragmented social feeds and unverified health advice with a single trust-gated platform uniting authentic clinician networking, strictly ad-free drug &amp; R&amp;D alerts, 19-subject medical education, neutral India-inbound medical care discovery — and a <strong>Post-Phase 4 horizon</strong> uniting <strong>Global Telemedicine (with e-Prescriptions)</strong> and a <strong>Dedicated R&amp;D Wing</strong> built for international competition.
             </p>
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
               <button type="button" onclick="startTour()" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold brand-bg text-white cursor-pointer">Start 60-Second Guided Tour</button>
               <button type="button" onclick="navigate('feed')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[#0f9b8e] cursor-pointer">Explore Live Feed</button>
               <button type="button" onclick="navigate('drugs')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border rose-soft cursor-pointer">Ad-Free Drug Alerts</button>
+              <button type="button" onclick="navigate('phase5')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold border purple-soft cursor-pointer">Phase 5: Telemed &amp; Dedicated R&amp;D</button>
             </div>
           </div>
         </section>
@@ -2122,9 +2158,9 @@
           </div>
           <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] elevated-card accent-top-teal p-5 space-y-2">
             <span class="text-xs font-bold uppercase tracking-wider brand-text">The Product</span>
-            <h2 class="text-base font-extrabold">6 core tabs + 4 trust pillars</h2>
+            <h2 class="text-base font-extrabold">6 core tabs + 5 scale pillars</h2>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-              Feed, Discussion, Tutorial, Learn (696 modules / 19 subjects), Assess, and Profile — extended by Research &amp; R&amp;D, Ad-Free Drug Safety, Medical Care (Tourism), and Trust &amp; Grievance.
+              Feed, Discussion, Tutorial, Learn (696 modules / 19 subjects), Assess, and Profile — extended by Research &amp; R&amp;D, Ad-Free Drug Safety, Medical Care (Tourism), Trust &amp; Grievance, and Phase 5 Global Telemedicine &amp; Dedicated R&amp;D.
             </p>
           </div>
           <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] elevated-card accent-top-emerald p-5 space-y-2">
@@ -2162,19 +2198,104 @@
               </button>
             `).join('')}
           </div>
+
+          <!-- Featured Post-Phase 4 Capability Card -->
+          <button type="button" onclick="navigate('phase5')" class="w-full text-left rounded-2xl border border-[var(--border)] phase5-hero interactive-tile p-4 cursor-pointer flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold text-[var(--foreground)]">Global Telemedicine (with e-Prescriptions) &amp; Dedicated R&amp;D Engine</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full border purple-soft">Phase 5 · Post-Phase 4 Horizon</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full border brand-soft">Interactive Blueprint</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Test jurisdiction-aware 3★ teleconsults &amp; compliant e-Rx issuance, opt-in de-identified RWD consent pipelines, and why a Dedicated R&amp;D Wing unlocks international competition.
+              </p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold brand-bg text-white whitespace-nowrap">Open Phase 5 Preview →</span>
+          </button>
+        </section>
+
+        <!-- Post-Phase 4 Strategic Horizon: Global Telemedicine + Dedicated R&D -->
+        <section class="rounded-2xl border border-[var(--border)] phase5-hero elevated-card p-5 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-3">
+            <div class="space-y-1 max-w-3xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border purple-soft">Post-Phase 4 Expansion · Phase 5</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border emerald-soft">Revenue Accelerator + Global Moat</span>
+              </div>
+              <h2 class="text-lg font-extrabold tracking-tight">
+                Global Telemedicine with e-Prescriptions &amp; Dedicated R&amp;D Flywheel
+              </h2>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                After Phases 1–4 build verified clinician density, trust infrastructure, and cross-border care discovery, PULSE Med integrates <strong>Global Telemedicine with compliant e-Prescriptions</strong> to accelerate transactional revenue — while turning consented, de-identified clinical data into <strong>Dedicated R&amp;D</strong> that transforms community healthcare and unlocks international-grade revenue.
+              </p>
+            </div>
+            <button type="button" onclick="navigate('phase5')" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer whitespace-nowrap">Explore Phase 5 Blueprint →</button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] accent-top-teal p-4 space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider brand-text">1. Revenue Acceleration</span>
+              <h3 class="text-sm font-extrabold">Global Telemedicine &amp; e-Prescriptions</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Integrates high-frequency virtual consultations by <strong>3★ licensed clinicians</strong> with compliant digital e-prescriptions (jurisdiction-scoped licensing, Schedule-drug blocks, and ABDM/pharmacy handoffs) — compounding platform revenue on top of education and care discovery.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] accent-top-blue p-4 space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-500">2. Community Landscape Shift</span>
+              <h3 class="text-sm font-extrabold">Consented Real-World Data → Better Outcomes</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Explicitly opt-in, strictly de-identified clinical &amp; prescription outcomes data (DPDP / GDPR Art. 9 compliant) surfaces real-world efficacy, regional disease trends, and early safety signals — elevating care standards across underserved and global communities while powering high-margin R&amp;D partnerships.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] accent-top-purple p-4 space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-purple-500">3. International Competitiveness</span>
+              <h3 class="text-sm font-extrabold">Why a Dedicated R&amp;D Wing Is Essential</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                <strong>Competing at an international level is only possible with a Dedicated R&amp;D Division.</strong> Ring-fenced biomedical AI engineers, biostatisticians, privacy-preserving RWD architects, and clinical affairs leads convert platform data into proprietary clinical IP, institutional research revenue, and global defensibility.
+              </p>
+            </div>
+          </div>
+
+          <!-- Compounding Flywheel Flow -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-[var(--foreground)]">The Post-Phase 4 Compounding Flywheel</span>
+              <span class="text-xs font-semibold text-purple-500">Requires Dedicated R&amp;D Capital Allocation</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+              <div class="rounded-xl border emerald-soft p-2.5 space-y-1">
+                <div class="font-extrabold">① Verified Scale (P1–P4)</div>
+                <div class="text-[var(--muted-foreground)]">3★ clinicians, learners &amp; hospital networks establish global trust.</div>
+              </div>
+              <div class="rounded-xl border brand-soft p-2.5 space-y-1">
+                <div class="font-extrabold">② Global Telemed + e-Rx</div>
+                <div class="text-[var(--muted-foreground)]">High-frequency consults &amp; compliant e-prescriptions accelerate MRR.</div>
+              </div>
+              <div class="rounded-xl border blue-soft p-2.5 space-y-1">
+                <div class="font-extrabold">③ De-ID Consented RWD</div>
+                <div class="text-[var(--muted-foreground)]">Privacy-first clinical &amp; outcome signals feed structured cohorts.</div>
+              </div>
+              <div class="rounded-xl border purple-soft p-2.5 space-y-1">
+                <div class="font-extrabold">④ Dedicated R&amp;D Engine</div>
+                <div class="text-[var(--muted-foreground)]">Transforms community care + unlocks global R&amp;D revenue &amp; IP.</div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- Illustrative Business Model & Unit Economics Sandbox -->
-        <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] elevated-card p-5 space-y-4">
+        <section id="unit-econ-section" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] elevated-card p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
             <div>
               <h2 class="text-base font-extrabold">Revenue Model &amp; Unit Economics Sandbox</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">Illustrative modeling assumptions only — not actual historical traction or revenue.</p>
+              <p class="text-xs text-[var(--muted-foreground)]">Illustrative modeling assumptions only — compare Phases 1–4 base revenue against Post-Phase 4 Telemedicine &amp; Dedicated R&amp;D acceleration.</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
               <button type="button" onclick="applyEconPreset('base')" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[#0f9b8e] font-semibold cursor-pointer">Base (No Ads/Comm)</button>
               <button type="button" onclick="applyEconPreset('moderate')" class="px-2.5 py-1 rounded-full border brand-soft font-semibold cursor-pointer">+ Mod. Ads/Comm</button>
               <button type="button" onclick="applyEconPreset('high')" class="px-2.5 py-1 rounded-full border emerald-soft font-semibold cursor-pointer">+ High Case</button>
+              <button type="button" onclick="applyEconPreset('phase5')" class="px-2.5 py-1 rounded-full border purple-soft font-bold cursor-pointer">+ Phase 5 Telemed &amp; R&amp;D</button>
             </div>
           </div>
 
@@ -2212,8 +2333,24 @@
                 <span class="flex justify-between font-semibold"><span>Isolated Sponsored Ads / Month (INR)</span><span id="lbl-ads" class="font-mono brand-text">₹${state.unitEcon.isolatedAdsInr.toLocaleString('en-IN')}</span></span>
                 <input id="inp-ads" type="range" min="0" max="50000000" step="500000" value="${state.unitEcon.isolatedAdsInr}" oninput="setEcon('isolatedAdsInr', this.value)" class="w-full accent-[#0f7f7b]" />
               </label>
+
+              <div class="pt-2 border-t border-[var(--border)] space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold text-purple-500 uppercase tracking-wider">Post-Phase 4 Revenue Accelerators</span>
+                  <span class="px-2 py-0.5 rounded-full border purple-soft font-bold">Phase 5</span>
+                </div>
+                <label class="block space-y-1">
+                  <span class="flex justify-between font-semibold"><span>Global Telemedicine + e-Rx Consults / Mo (@ ₹150 net fee)</span><span id="lbl-telemed" class="font-mono text-purple-500 font-bold">${state.unitEcon.telemedConsults.toLocaleString('en-IN')}</span></span>
+                  <input id="inp-telemed" type="range" min="0" max="250000" step="5000" value="${state.unitEcon.telemedConsults}" oninput="setEcon('telemedConsults', this.value)" class="w-full accent-[#0f7f7b]" />
+                </label>
+                <label class="block space-y-1">
+                  <span class="flex justify-between font-semibold"><span>Dedicated R&amp;D &amp; Consented RWD Partnerships / Mo (INR)</span><span id="lbl-rnd" class="font-mono text-purple-500 font-bold">₹${state.unitEcon.rndPartnershipInr.toLocaleString('en-IN')}</span></span>
+                  <input id="inp-rnd" type="range" min="0" max="50000000" step="1000000" value="${state.unitEcon.rndPartnershipInr}" oninput="setEcon('rndPartnershipInr', this.value)" class="w-full accent-[#0f7f7b]" />
+                </label>
+              </div>
+
               <p class="text-xs text-[var(--muted-foreground)] pt-1">
-                Hard policy rule: <strong>Zero pharma ads or sponsored placement</strong> inside Drug Safety Feed or R&amp;D Alerts. Sponsored pharma/hospital units are strictly isolated &amp; labeled.
+                Hard policy rule: <strong>Zero pharma ads</strong> inside Drug Safety or R&amp;D Alerts. All Phase 5 R&amp;D data is <strong>strictly opt-in, DPDP/GDPR Art. 9 consented, and de-identified</strong> — requiring a Dedicated R&amp;D Division for global-grade rigor.
               </p>
             </div>
 
@@ -2230,6 +2367,10 @@
                 <div class="flex items-baseline justify-between gap-2 text-xs text-[var(--muted-foreground)]">
                   <span>Session GMV (Gross Ticket Volume)</span>
                   <span id="out-gmv" class="font-mono font-semibold text-[var(--foreground)]">—</span>
+                </div>
+                <div class="rounded-xl border purple-soft px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                  <span class="font-bold">Phase 5 Uplift (Telemed e-Rx + Dedicated R&amp;D)</span>
+                  <span id="out-phase5-uplift" class="font-mono font-extrabold">—</span>
                 </div>
                 <div class="space-y-2 pt-2 border-t border-[var(--border)] text-xs">
                   <div>
@@ -2256,6 +2397,14 @@
                     <div class="flex justify-between mb-1"><span>Isolated Sponsored Ads (Non-Safety Surfaces)</span><span id="out-ads-rev" class="font-mono font-bold">—</span></div>
                     <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-ads" class="h-full bar-grad-rose rounded-full" style="width:2%"></div></div>
                   </div>
+                  <div>
+                    <div class="flex justify-between mb-1"><span>Global Telemedicine &amp; e-Rx Net Fee (Phase 5)</span><span id="out-telemed-rev" class="font-mono font-bold">—</span></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-telemed" class="h-full bar-grad-cyan rounded-full" style="width:0%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-1"><span>Dedicated R&amp;D &amp; Consented RWD Intelligence (Phase 5)</span><span id="out-rnd-rev" class="font-mono font-bold">—</span></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-rnd" class="h-full bar-grad-indigo rounded-full" style="width:0%"></div></div>
+                  </div>
                 </div>
               </div>
               <div class="pt-3 border-t border-[var(--border)] flex justify-between text-xs">
@@ -2268,7 +2417,10 @@
 
         <!-- Execution Roadmap -->
         <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
-          <h2 class="text-base font-extrabold">Execution Roadmap (Actual Repo Status)</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold">Execution Roadmap (Phases 1–4 + Post-Phase 4 Global Horizon)</h2>
+            <span class="text-xs font-semibold text-purple-500">Dedicated R&amp;D unlocks Phase 5 international scale</span>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
             <div class="rounded-xl border emerald-soft p-3.5 space-y-1">
               <div class="font-extrabold">Phase 1 · Hardened ✓</div>
@@ -2280,11 +2432,36 @@
             </div>
             <div class="rounded-xl border blue-soft p-3.5 space-y-1">
               <div class="font-extrabold">Phase 3 · Next</div>
-              <p class="text-[var(--muted-foreground)]">Dedicated R&amp;D ingestion worker (PubMed/CT.gov/medRxiv), AI-PLS review queue, chapters &amp; notifications.</p>
+              <p class="text-[var(--muted-foreground)]">R&amp;D ingestion worker (PubMed/CT.gov/medRxiv), AI-PLS review queue, chapters &amp; notifications.</p>
             </div>
             <div class="rounded-xl border neutral-soft p-3.5 space-y-1">
               <div class="font-extrabold">Phase 4 · Planned</div>
               <p class="text-[var(--muted-foreground)]">Live NABH/JCI campus DB, DPDP Art. 9 vault, PWA offline mode, and 10 languages (HI, ML, TA, TE, BN, MR, AR, ES, FR).</p>
+            </div>
+          </div>
+
+          <!-- Phase 5 Featured Roadmap Card -->
+          <div class="rounded-2xl border purple-soft p-4 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-extrabold text-sm">Phase 5 · Global Scale Horizon (Post-Phase 4)</span>
+                <span class="px-2 py-0.5 rounded-full border brand-soft font-bold">Requires Dedicated R&amp;D Wing</span>
+              </div>
+              <button type="button" onclick="navigate('phase5')" class="px-3 py-1 rounded-full font-bold brand-bg text-white cursor-pointer">View Interactive Blueprint →</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+                <div class="font-extrabold text-[var(--foreground)]">Global Telemedicine + e-Rx</div>
+                <p class="text-[var(--muted-foreground)]">Cross-border &amp; domestic teleconsults by licensed 3★ clinicians with compliant digital e-prescriptions — accelerating recurring clinical revenue.</p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+                <div class="font-extrabold text-[var(--foreground)]">Consented RWD → Community Impact</div>
+                <p class="text-[var(--muted-foreground)]">Privacy-preserving, de-identified clinical data generates population health breakthroughs, early drug safety signals, and localized protocols.</p>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+                <div class="font-extrabold text-[var(--foreground)]">Dedicated R&amp;D for Global Competition</div>
+                <p class="text-[var(--muted-foreground)]">Ring-fenced clinical AI, biostatistics, and regulatory R&amp;D division enabling international-level competition &amp; high-margin research partnerships.</p>
+              </div>
             </div>
           </div>
         </section>
@@ -2300,18 +2477,31 @@
       if (mode === 'base') {
         state.unitEcon.tourismCommissionInr = 0;
         state.unitEcon.isolatedAdsInr = 0;
+        state.unitEcon.telemedConsults = 0;
+        state.unitEcon.rndPartnershipInr = 0;
       } else if (mode === 'moderate') {
         state.unitEcon.tourismCommissionInr = 1000000;
         state.unitEcon.isolatedAdsInr = 5000000;
+        state.unitEcon.telemedConsults = 0;
+        state.unitEcon.rndPartnershipInr = 0;
       } else if (mode === 'high') {
         state.unitEcon.tourismCommissionInr = 3000000;
         state.unitEcon.isolatedAdsInr = 15000000;
+        state.unitEcon.telemedConsults = 0;
+        state.unitEcon.rndPartnershipInr = 0;
+      } else if (mode === 'phase5') {
+        state.unitEcon.tourismCommissionInr = 2000000;
+        state.unitEcon.isolatedAdsInr = 10000000;
+        state.unitEcon.telemedConsults = 100000;
+        state.unitEcon.rndPartnershipInr = 25000000;
       }
-      const c = document.getElementById('inp-comm');
-      const a = document.getElementById('inp-ads');
-      if (c) c.value = String(state.unitEcon.tourismCommissionInr);
-      if (a) a.value = String(state.unitEcon.isolatedAdsInr);
+      const sync = (id, val) => { const el = document.getElementById(id); if (el) el.value = String(val); };
+      sync('inp-comm', state.unitEcon.tourismCommissionInr);
+      sync('inp-ads', state.unitEcon.isolatedAdsInr);
+      sync('inp-telemed', state.unitEcon.telemedConsults);
+      sync('inp-rnd', state.unitEcon.rndPartnershipInr);
       updateUnitEconOutputs();
+      if (mode === 'phase5') showToast('Phase 5 modeled: Global Telemedicine e-Rx + Dedicated R&D revenue active!');
     }
 
     function updateUnitEconOutputs() {
@@ -2324,7 +2514,10 @@
       const guideRev = e.tourGuides * e.guideFeeInr;
       const commRev = e.tourismCommissionInr;
       const adsRev = e.isolatedAdsInr;
-      const total = Math.max(1, sessionShare + subRev + careRev + guideRev + commRev + adsRev);
+      const telemedRev = e.telemedConsults * e.telemedFeeInr;
+      const rndRev = e.rndPartnershipInr;
+      const phase5Uplift = telemedRev + rndRev;
+      const total = Math.max(1, sessionShare + subRev + careRev + guideRev + commRev + adsRev + telemedRev + rndRev);
 
       const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       set('lbl-creators', e.creators.toLocaleString('en-IN'));
@@ -2335,15 +2528,20 @@
       set('lbl-guides', e.tourGuides.toLocaleString('en-IN'));
       set('lbl-comm', formatInr(commRev));
       set('lbl-ads', formatInr(adsRev));
+      set('lbl-telemed', e.telemedConsults.toLocaleString('en-IN'));
+      set('lbl-rnd', formatInr(rndRev));
       set('out-gmv', formatInr(gmv));
       set('out-platform-mrr', formatInr(total));
       set('out-arr', formatInr(total * 12));
+      set('out-phase5-uplift', phase5Uplift > 0 ? `+${formatInr(phase5Uplift)}/mo (+${formatInr(phase5Uplift * 12)}/yr)` : '₹0 (Click "+ Phase 5 Telemed & R&D")');
       set('out-session-share', formatInr(sessionShare));
       set('out-sub-rev', formatInr(subRev));
       set('out-care-rev', formatInr(careRev));
       set('out-guide-rev', formatInr(guideRev));
       set('out-comm-rev', formatInr(commRev));
       set('out-ads-rev', formatInr(adsRev));
+      set('out-telemed-rev', formatInr(telemedRev));
+      set('out-rnd-rev', formatInr(rndRev));
       set('out-creator-pool', formatInr(creatorPool));
 
       const bar = (id, amt) => {
@@ -2356,6 +2554,8 @@
       bar('bar-guide', guideRev);
       bar('bar-comm', commRev);
       bar('bar-ads', adsRev);
+      bar('bar-telemed', telemedRev);
+      bar('bar-rnd', rndRev);
     }
 
     // =========================================================================
@@ -3049,6 +3249,17 @@
             </article>
           `).join('')}
         </div>
+
+        <section class="rounded-2xl border purple-soft phase5-hero p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1 max-w-3xl">
+            <div class="text-xs font-extrabold text-purple-500 uppercase tracking-wider">Post-Phase 4 Evolution · Dedicated R&amp;D Wing</div>
+            <h2 class="text-sm sm:text-base font-extrabold">From Evidence Translation (Phase 3) to International-Grade R&amp;D (Phase 5)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              After Phase 4, consented de-identified clinical &amp; e-prescription data from Global Telemedicine feeds into a <strong>Dedicated R&amp;D Division</strong> — transforming community health outcomes and unlocking high-margin international R&amp;D revenue.
+            </p>
+          </div>
+          <button type="button" onclick="navigate('phase5')" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer whitespace-nowrap">Explore Phase 5 Blueprint →</button>
+        </section>
       `;
     }
 
@@ -3185,6 +3396,249 @@
           </div>
         </div>
       `);
+    }
+
+    // =========================================================================
+    // 10B. PHASE 5 HORIZON: GLOBAL TELEMEDICINE, e-RX & DEDICATED R&D
+    // =========================================================================
+    const PHASE5_JURISDICTIONS = {
+      IN: {
+        label: 'India (ABDM / NMC TPG)',
+        framework: 'NMC Telemedicine Practice Guidelines 2020 · ABDM HPR Registry',
+        rxRule: 'List O / List A follow-up e-Rx permitted for 3★ RMPs · Schedule X & Narcotics hard-blocked.',
+        consultFee: '₹600 consult · ₹150 net platform fee',
+        sampleRx: 'Metformin ER 500mg OD (Refill Follow-up) · HbA1c & eGFR review in 12 weeks',
+        cohortTag: 'IN-SouthAsia-Cardiometabolic'
+      },
+      GCC: {
+        label: 'GCC / MENA (Cross-Border)',
+        framework: 'Cross-Border Post-Care Follow-up · Local Licensed Partner Co-Sign',
+        rxRule: 'Cross-border advisory + local-jurisdiction licensed clinician co-signature for dispensing.',
+        consultFee: '₹1,800 equiv. consult · ₹350 net platform fee',
+        sampleRx: 'Post-CABG Dual Antiplatelet Adherence Check · Co-signed local refill routing',
+        cohortTag: 'GCC-PostCardiac-Outcomes'
+      },
+      UK_EU: {
+        label: 'UK / EU (Partner Licensed)',
+        framework: 'GMC / EU Regional Licensed Clinicians · GDPR Art. 9 Explicit Consent',
+        rxRule: 'Jurisdiction-matched clinician licensing gate · Electronic Pharmacy Transfer compliant.',
+        consultFee: '₹2,400 equiv. consult · ₹450 net platform fee',
+        sampleRx: 'GLP-1 Tolerability & Dose Titration Review · Peri-op safety checklist synced',
+        cohortTag: 'EU-UK-MetabolicSafety'
+      },
+      DIASPORA: {
+        label: 'Global Diaspora (2nd Opinion)',
+        framework: 'International Specialist Second Opinion · Continuum with Phase 4 Care',
+        rxRule: 'Structured clinical summary & local physician coordination note (no unauthorized cross-border controlled Rx).',
+        consultFee: '₹2,000 equiv. consult · ₹400 net platform fee',
+        sampleRx: 'Oncology Multidisciplinary Board Second Opinion + Local Oncologist Handoff Note',
+        cohortTag: 'GLOBAL-Diaspora-Oncology'
+      }
+    };
+
+    function viewPhase5() {
+      const jur = PHASE5_JURISDICTIONS[state.phase5Jurisdiction] || PHASE5_JURISDICTIONS.IN;
+      const isDedicated = state.phase5CompareMode === 'dedicated';
+      const compareCards = isDedicated
+        ? [
+            { tag: 'Global Benchmark', cls: 'purple-soft', title: 'International Competitive Parity', body: 'Matches and differentiates against global clinical intelligence & telehealth leaders through proprietary verified clinician graphs, multilingual AI translation, and longitudinal RWD.' },
+            { tag: 'Community Transformation', cls: 'emerald-soft', title: 'Transforms the Community Landscape', body: 'De-identified real-world outcomes uncover regional disease patterns, drug safety signals, and treatment adherence gaps — feeding better protocols directly back to clinicians and patients.' },
+            { tag: 'High-Margin Revenue', cls: 'blue-soft', title: 'Dual Revenue Acceleration (Telemed + R&D)', body: 'High-frequency Global Telemedicine + e-Rx fees compound alongside high-margin institutional R&D, clinical trial feasibility, and population epidemiology partnerships.' },
+            { tag: 'Defensible IP & Trust', cls: 'brand-soft', title: 'Privacy-First, Audit-Ready Clinical Moat', body: 'Dedicated biostatistics, AI safety, and DPDP/GDPR Art. 9 privacy engineering guarantees zero PII leakage and zero compromise on strictly ad-free Drug Safety.' }
+          ]
+        : [
+            { tag: 'Regional Ceiling', cls: 'amber-soft', title: 'Vulnerable to International Incumbents', body: 'Without a dedicated R&D wing, features remain generic wrappers around third-party APIs — unable to compete with globally funded clinical AI and digital health networks.' },
+            { tag: 'Missed Public Impact', cls: 'rose-soft', title: 'Static Community Value', body: 'Clinical interactions remain siloed per visit instead of generating structured, population-level clinical insights that improve outcomes for the broader community.' },
+            { tag: 'Single-Layer Margins', cls: 'neutral-soft', title: 'Limited to Commodity Consult Fees', body: 'Revenue stays capped by price-sensitive consultation margins, missing the high-margin institutional R&D and real-world evidence intelligence layer.' },
+            { tag: 'Compliance Bottleneck', cls: 'amber-soft', title: 'Slower Cross-Border Expansion', body: 'Ad-hoc engineering struggles to keep pace with multi-country e-prescription rules, Schedule drug guardrails, and cross-border health data regulations.' }
+          ];
+
+      return `
+        <!-- Hero -->
+        <section class="rounded-3xl border border-[var(--border)] phase5-hero p-5 sm:p-8 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border purple-soft">Phase 5 · Post-Phase 4 Expansion</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border emerald-soft">Revenue Accelerator</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border brand-soft">Dedicated R&amp;D Wing Required</span>
+          </div>
+          <h1 class="text-2xl font-extrabold tracking-tight">Global Telemedicine with e-Prescriptions &amp; Dedicated R&amp;D Engine</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
+            Once Phases 1–4 scale verified clinicians, education, and cross-border care discovery, Phase 5 unlocks two compounding engines: <strong>Global Telemedicine with compliant e-Prescriptions</strong> to accelerate recurring revenue, and <strong>consented de-identified clinical data</strong> powering a <strong>Dedicated R&amp;D Division</strong> that transforms community healthcare and enables true international competition.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" onclick="modelPhase5InSandbox()" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Model Phase 5 in Revenue Sandbox →</button>
+            <button type="button" onclick="navigate('research')" class="px-4 py-2 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[#0f9b8e] cursor-pointer">View Phase 3 R&amp;D Hub</button>
+          </div>
+        </section>
+
+        <!-- Interactive Global Telemedicine + e-Rx + Consented RWD Simulator -->
+        <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] elevated-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+            <div>
+              <h2 class="text-base font-extrabold">Interactive Preview: Global Telemedicine, e-Rx &amp; Consented RWD Flow</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Test how a single compliant teleconsult generates recurring clinical revenue AND optionally feeds anonymized cohort intelligence to Dedicated R&amp;D.</p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${canHost() ? 'emerald-soft' : 'amber-soft'}">
+              ${canHost() ? '✓ 3★ Licensed Clinician Active' : '🔒 3★ Gate Locked (Demo Public Mode)'}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${Object.entries(PHASE5_JURISDICTIONS).map(([code, meta]) => `
+              <button type="button" onclick="state.phase5Jurisdiction='${code}'; renderView()" class="px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer ${state.phase5Jurisdiction === code ? 'brand-bg text-white border-transparent' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">${esc(meta.label)}</button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Left: Compliant e-Rx Composer Preview -->
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-extrabold text-sm text-[var(--foreground)]">Jurisdiction Compliance &amp; e-Rx Preview</span>
+                <span class="font-mono font-bold brand-text">${esc(jur.consultFee)}</span>
+              </div>
+              <div class="rounded-xl border blue-soft p-3 space-y-1">
+                <div class="font-bold">Regulatory Framework</div>
+                <div class="text-[var(--muted-foreground)]">${esc(jur.framework)}</div>
+                <div class="text-[var(--muted-foreground)]">${esc(jur.rxRule)}</div>
+              </div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-[var(--foreground)]">Sample Structured e-Prescription</span>
+                  <span class="px-2 py-0.5 rounded-full border emerald-soft font-bold">Schedule X Block ✓</span>
+                </div>
+                <div class="font-mono text-[var(--muted-foreground)]">${esc(jur.sampleRx)}</div>
+                <div class="text-[var(--muted-foreground)]">Digital Signer: <strong>${canHost() ? 'Dr. Demo Clinician · 3★ Registry Hash Verified' : 'Requires 3★ Verified Clinician License'}</strong></div>
+              </div>
+
+              <label class="flex items-start gap-2 rounded-xl border purple-soft p-3 cursor-pointer">
+                <input type="checkbox" ${state.phase5RwdConsent ? 'checked' : ''} onchange="state.phase5RwdConsent = this.checked; renderView()" class="mt-0.5 accent-[#0f7f7b]" />
+                <span>
+                  <strong>Opt-In R&amp;D Data Consent (DPDP / GDPR Art. 9):</strong> Strip all patient PII and route anonymized outcome &amp; adherence tokens (<span class="font-mono">${esc(jur.cohortTag)}</span>) to the PULSE Dedicated R&amp;D Wing.
+                </span>
+              </label>
+
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                ${canHost()
+                  ? `<button type="button" onclick="simulatePhase5Consult()" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Simulate Compliant Teleconsult &amp; e-Rx</button>`
+                  : `<button type="button" onclick="enableDemoClinicianForPhase5()" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Switch to 3★ Verified Clinician to Simulate</button>`}
+              </div>
+            </div>
+
+            <!-- Right: Live Dual-Output Event Stream -->
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-sm text-[var(--foreground)]">Dual-Engine Output Log (Revenue + R&amp;D)</span>
+                <span class="px-2 py-0.5 rounded-full border neutral-soft font-mono">${state.phase5SimLog.length + 1} event${state.phase5SimLog.length ? 's' : ''}</span>
+              </div>
+              <div class="space-y-2">
+                ${[
+                  ...state.phase5SimLog,
+                  {
+                    id: 'RX-DEMO-1001',
+                    jurLabel: 'India (ABDM / NMC TPG)',
+                    revLine: '₹600 consult settled · ₹150 platform net fee · e-Rx signed',
+                    rndLine: 'Opt-in consent verified → PII stripped → Cohort token IN-SouthAsia-Cardiometabolic routed to Dedicated R&D',
+                    consented: true
+                  }
+                ].map(item => `
+                  <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="font-mono font-bold text-[var(--foreground)]">${esc(item.id)} · ${esc(item.jurLabel)}</span>
+                      <span class="px-2 py-0.5 rounded-full border ${item.consented ? 'purple-soft' : 'neutral-soft'} font-bold">${item.consented ? 'RWD Tokenized (0 PII)' : 'Clinical Only (No R&D)'}</span>
+                    </div>
+                    <div class="text-emerald-500 font-semibold">Revenue: ${esc(item.revLine)}</div>
+                    <div class="text-[var(--muted-foreground)]">R&amp;D Pipeline: ${esc(item.rndLine)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Why Dedicated R&D Is Mandatory for International Competition -->
+        <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] elevated-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
+            <div class="space-y-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-purple-500">Investor Thesis · Strategic Capital Allocation</span>
+              <h2 class="text-base font-extrabold">Why Dedicated R&amp;D Is Required to Reach International Competition</h2>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs">
+              <button type="button" onclick="state.phase5CompareMode='dedicated'; renderView()" class="px-3 py-1.5 rounded-full font-bold border cursor-pointer ${isDedicated ? 'brand-bg text-white border-transparent' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">With Dedicated R&amp;D Wing</button>
+              <button type="button" onclick="state.phase5CompareMode='without'; renderView()" class="px-3 py-1.5 rounded-full font-semibold border cursor-pointer ${!isDedicated ? 'rose-soft' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">Without Dedicated R&amp;D</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            ${compareCards.map(c => `
+              <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-1.5">
+                <span class="inline-flex px-2 py-0.5 rounded-full border ${c.cls} font-bold">${esc(c.tag)}</span>
+                <h3 class="text-sm font-extrabold text-[var(--foreground)]">${esc(c.title)}</h3>
+                <p class="text-[var(--muted-foreground)] leading-relaxed">${esc(c.body)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Dedicated R&D Wing Architecture -->
+        <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <h2 class="text-base font-extrabold">Dedicated R&amp;D Division — 4 Core Pillars</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="rounded-xl border purple-soft p-3.5 space-y-1">
+              <div class="font-extrabold">1. Clinical AI &amp; Biomedical NLP</div>
+              <p class="text-[var(--muted-foreground)]">Multilingual evidence synthesis, clinician-reviewed PLS models, and structured clinical decision support trained on verified literature.</p>
+            </div>
+            <div class="rounded-xl border blue-soft p-3.5 space-y-1">
+              <div class="font-extrabold">2. Privacy-Preserving RWD Lab</div>
+              <p class="text-[var(--muted-foreground)]">Federated &amp; tokenized de-identification pipelines turning consented clinical outcomes into community-transforming epidemiology.</p>
+            </div>
+            <div class="rounded-xl border brand-soft p-3.5 space-y-1">
+              <div class="font-extrabold">3. Global Tele-Rx Compliance</div>
+              <p class="text-[var(--muted-foreground)]">Jurisdiction-aware licensing verification, Schedule-drug hard blocks, ABDM/FHIR interoperability, and continuous regulatory audits.</p>
+            </div>
+            <div class="rounded-xl border emerald-soft p-3.5 space-y-1">
+              <div class="font-extrabold">4. Institutional R&amp;D Revenue</div>
+              <p class="text-[var(--muted-foreground)]">Ethical, de-identified cohort intelligence, clinical trial feasibility matching, and academic/public-health research collaborations.</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function enableDemoClinicianForPhase5() {
+      state.userTier = 3;
+      renderNav();
+      renderView();
+      showToast('Switched to 3★ Verified Clinician — Phase 5 teleconsult & e-Rx simulator unlocked!');
+    }
+
+    function simulatePhase5Consult() {
+      if (!canHost()) {
+        enableDemoClinicianForPhase5();
+        return;
+      }
+      const jur = PHASE5_JURISDICTIONS[state.phase5Jurisdiction] || PHASE5_JURISDICTIONS.IN;
+      const id = 'RX-P5-' + Math.floor(2000 + Math.random() * 7999);
+      state.phase5SimLog.unshift({
+        id,
+        jurLabel: jur.label,
+        revLine: `${jur.consultFee} · Compliant e-Rx digitally signed`,
+        rndLine: state.phase5RwdConsent
+          ? `Opt-in consent verified → PII stripped → Cohort token ${jur.cohortTag} routed to Dedicated R&D`
+          : 'Consent not checked → Consult & e-Rx completed with ZERO data sent to R&D pipeline',
+        consented: state.phase5RwdConsent
+      });
+      if (state.phase5SimLog.length > 4) state.phase5SimLog.pop();
+      renderView();
+      showToast(`Simulated ${id}: Teleconsult settled & ${state.phase5RwdConsent ? 'anonymized RWD logged' : 'R&D opt-out respected'}!`);
+    }
+
+    function modelPhase5InSandbox() {
+      navigate('pitch');
+      setTimeout(() => {
+        applyEconPreset('phase5');
+        const el = document.getElementById('unit-econ-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
     }
 
     // =========================================================================
