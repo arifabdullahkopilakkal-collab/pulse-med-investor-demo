@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,8 +17,6 @@
       "Courier New", monospace;
     --color-amber-500: oklch(76.9% 0.188 70.08);
     --color-emerald-500: oklch(69.6% 0.17 162.48);
-    --color-blue-500: oklch(62.3% 0.214 259.815);
-    --color-purple-500: oklch(62.7% 0.265 303.9);
     --color-rose-500: oklch(64.5% 0.246 16.439);
     --color-slate-400: oklch(70.4% 0.04 256.788);
     --color-black: #000;
@@ -549,17 +547,8 @@
       background-color: color-mix(in oklab, var(--color-black) 55%, transparent);
     }
   }
-  .bg-blue-500 {
-    background-color: var(--color-blue-500);
-  }
   .bg-emerald-500 {
     background-color: var(--color-emerald-500);
-  }
-  .bg-purple-500 {
-    background-color: var(--color-purple-500);
-  }
-  .bg-rose-500 {
-    background-color: var(--color-rose-500);
   }
   .bg-slate-400 {
     background-color: var(--color-slate-400);
@@ -796,6 +785,11 @@
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
   .transition-all {
     transition-property: all;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
@@ -807,6 +801,9 @@
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
   @media (hover: hover) {
+    .hover\:border-\[\#0f9b8e\]:hover {
+      border-color: #0f9b8e;
+    }
     .hover\:border-\[\#149b96\]:hover {
       border-color: #149b96;
     }
@@ -1221,56 +1218,154 @@
 }
 
 
-  :root {
-    --background: #0b1115;
-    --card: #121b22;
-    --border: #22323d;
-    --foreground: #eef5f7;
-    --muted-foreground: #9cb0bd;
-    --primary: #0f7f7b;
+  :root, html[data-theme="light"] {
+    --background: #f3f7fa;
+    --card: #ffffff;
+    --border: #dae5ec;
+    --foreground: #0f172a;
+    --muted-foreground: #4c6272;
+    --primary: #0b6b68;
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    --background: #060e18;
+    --card: #0c1726;
+    --border: #1d3047;
+    --foreground: #edf4f9;
+    --muted-foreground: #96adc2;
+    --primary: #2dd4bf;
     color-scheme: dark;
   }
-  html[data-theme="light"] {
-    --background: #f4f7f8;
-    --card: #ffffff;
-    --border: #d5e0e5;
-    --foreground: #102027;
-    --muted-foreground: #506673;
-    --primary: #0f7f7b;
-    color-scheme: light;
-  }
   html[data-theme="sepia"] {
-    --background: #f6f1e7;
-    --card: #fbf8f1;
-    --border: #ddd3c0;
-    --foreground: #2b2419;
-    --muted-foreground: #6b5e4a;
-    --primary: #0f7f7b;
+    --background: #f6f0e3;
+    --card: #fdfaf3;
+    --border: #ddd0ba;
+    --foreground: #2a2015;
+    --muted-foreground: #665845;
+    --primary: #0b6b68;
     color-scheme: light;
   }
-  body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-image:
+      radial-gradient(900px 380px at 8% -4%, rgba(15, 155, 142, 0.08), transparent 65%),
+      radial-gradient(760px 340px at 96% 2%, rgba(2, 132, 199, 0.07), transparent 62%);
+    background-attachment: fixed;
+  }
+  html[data-theme="dark"] body {
+    background-image:
+      radial-gradient(900px 420px at 8% -4%, rgba(45, 212, 191, 0.11), transparent 65%),
+      radial-gradient(760px 360px at 96% 2%, rgba(56, 189, 248, 0.09), transparent 62%);
+  }
+  html[data-theme="sepia"] body {
+    background-image:
+      radial-gradient(880px 360px at 8% -4%, rgba(11, 107, 104, 0.07), transparent 65%),
+      radial-gradient(700px 300px at 96% 2%, rgba(180, 83, 9, 0.06), transparent 62%);
+  }
+  main section.rounded-3xl {
+    background-color: var(--card);
+    background-image:
+      radial-gradient(620px 260px at 0% 0%, rgba(15, 155, 142, 0.15), transparent 68%),
+      radial-gradient(500px 240px at 100% 8%, rgba(2, 132, 199, 0.13), transparent 66%),
+      radial-gradient(380px 200px at 80% 100%, rgba(245, 158, 11, 0.07), transparent 70%);
+    box-shadow: 0 20px 48px -28px rgba(11, 107, 104, 0.25);
+  }
+  html[data-theme="dark"] main section.rounded-3xl {
+    background-image:
+      radial-gradient(620px 260px at 0% 0%, rgba(45, 212, 191, 0.17), transparent 68%),
+      radial-gradient(500px 240px at 100% 8%, rgba(56, 189, 248, 0.15), transparent 66%),
+      radial-gradient(380px 200px at 80% 100%, rgba(139, 92, 246, 0.09), transparent 70%);
+    box-shadow: 0 22px 54px -26px rgba(2, 8, 23, 0.72);
+  }
+  main article.rounded-2xl,
+  main div.rounded-2xl.bg-[var(--card)] {
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -18px rgba(11, 107, 104, 0.16);
+  }
+  html[data-theme="dark"] main article.rounded-2xl,
+  html[data-theme="dark"] main div.rounded-2xl.bg-[var(--card)] {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 30px -18px rgba(0, 0, 0, 0.55);
+  }
+  header {
+    box-shadow: 0 4px 20px -14px rgba(15, 23, 42, 0.18);
+  }
 
 </style>
   <style>
     html { scroll-behavior: smooth; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .brand-bg { background-color: #0f7f7b; }
-    .brand-bg:hover { background-color: #0d6e6a; }
-    .brand-text { color: #149b96; }
-    .brand-ring:focus { outline: none; box-shadow: 0 0 0 3px rgba(20, 155, 150, 0.28); }
-    .brand-border { border-color: rgba(20, 155, 150, 0.45); }
-    .brand-soft { background-color: rgba(20, 155, 150, 0.12); color: #149b96; }
-    .emerald-soft { background-color: rgba(16, 185, 129, 0.14); color: #10b981; border-color: rgba(16, 185, 129, 0.35); }
-    .amber-soft { background-color: rgba(245, 158, 11, 0.14); color: #d97706; border-color: rgba(245, 158, 11, 0.35); }
-    .rose-soft { background-color: rgba(244, 63, 94, 0.14); color: #e11d48; border-color: rgba(244, 63, 94, 0.35); }
-    .blue-soft { background-color: rgba(59, 130, 246, 0.14); color: #3b82f6; border-color: rgba(59, 130, 246, 0.35); }
-    .purple-soft { background-color: rgba(168, 85, 247, 0.14); color: #9333ea; border-color: rgba(168, 85, 247, 0.35); }
-    .neutral-soft { background-color: rgba(148, 163, 184, 0.14); color: var(--muted-foreground); border-color: var(--border); }
-    .fade-in { animation: fadeIn 0.2s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .brand-bg {
+      background: linear-gradient(135deg, #0b6b68 0%, #0f9b8e 58%, #0284c7 100%);
+      box-shadow: 0 6px 18px -6px rgba(11, 107, 104, 0.52);
+    }
+    .brand-bg:hover {
+      background: linear-gradient(135deg, #095956 0%, #0c867b 58%, #0369a1 100%);
+      box-shadow: 0 10px 22px -6px rgba(11, 107, 104, 0.62);
+    }
+    .brand-text { color: #0f8f87; }
+    .brand-gradient-text {
+      background: linear-gradient(120deg, #0b6b68 0%, #0ea5a4 48%, #0284c7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-ring:focus { outline: none; box-shadow: 0 0 0 3px rgba(15, 155, 142, 0.28); }
+    .brand-border { border-color: rgba(15, 155, 142, 0.45); }
+    .brand-soft { background-color: rgba(15, 155, 142, 0.13); color: #0f8f87; border-color: rgba(15, 155, 142, 0.30); }
+    .emerald-soft { background-color: rgba(5, 150, 105, 0.13); color: #059669; border-color: rgba(5, 150, 105, 0.32); }
+    .amber-soft { background-color: rgba(217, 119, 6, 0.13); color: #b45309; border-color: rgba(217, 119, 6, 0.32); }
+    .rose-soft { background-color: rgba(225, 29, 72, 0.12); color: #be123c; border-color: rgba(225, 29, 72, 0.30); }
+    .blue-soft { background-color: rgba(2, 132, 199, 0.12); color: #0369a1; border-color: rgba(2, 132, 199, 0.30); }
+    .purple-soft { background-color: rgba(109, 40, 217, 0.12); color: #6d28d9; border-color: rgba(109, 40, 217, 0.28); }
+    .neutral-soft { background-color: rgba(100, 116, 139, 0.12); color: var(--muted-foreground); border-color: var(--border); }
+    html[data-theme="dark"] .brand-text,
+    html[data-theme="dark"] .brand-soft { color: #2dd4bf; }
+    html[data-theme="dark"] .brand-gradient-text {
+      background: linear-gradient(120deg, #2dd4bf 0%, #38bdf8 60%, #818cf8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html[data-theme="dark"] .emerald-soft { color: #34d399; border-color: rgba(52, 211, 153, 0.34); background-color: rgba(16, 185, 129, 0.15); }
+    html[data-theme="dark"] .amber-soft { color: #fbbf24; border-color: rgba(251, 191, 36, 0.34); background-color: rgba(245, 158, 11, 0.14); }
+    html[data-theme="dark"] .rose-soft { color: #fb7185; border-color: rgba(251, 113, 133, 0.34); background-color: rgba(244, 63, 94, 0.15); }
+    html[data-theme="dark"] .blue-soft { color: #38bdf8; border-color: rgba(56, 189, 248, 0.34); background-color: rgba(14, 165, 233, 0.15); }
+    html[data-theme="dark"] .purple-soft { color: #c4b5fd; border-color: rgba(167, 139, 250, 0.36); background-color: rgba(139, 92, 246, 0.16); }
+    .hero-aurora {
+      background-color: var(--card);
+      background-image:
+        radial-gradient(640px 280px at 0% 0%, rgba(15, 155, 142, 0.18), transparent 68%),
+        radial-gradient(520px 260px at 100% 10%, rgba(2, 132, 199, 0.16), transparent 66%),
+        radial-gradient(420px 220px at 78% 100%, rgba(245, 158, 11, 0.08), transparent 70%);
+      box-shadow: 0 20px 50px -28px rgba(11, 107, 104, 0.28);
+    }
+    .elevated-card {
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -18px rgba(11, 107, 104, 0.18);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .interactive-tile {
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .interactive-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(15, 155, 142, 0.55);
+      box-shadow: 0 12px 26px -14px rgba(11, 107, 104, 0.28);
+    }
+    .accent-top-rose { border-top: 3px solid #e11d48; }
+    .accent-top-teal { border-top: 3px solid #0f9b8e; }
+    .accent-top-emerald { border-top: 3px solid #059669; }
+    .bar-grad-teal { background: linear-gradient(90deg, #0b6b68 0%, #14b8a6 100%); }
+    .bar-grad-emerald { background: linear-gradient(90deg, #047857 0%, #34d399 100%); }
+    .bar-grad-sky { background: linear-gradient(90deg, #0369a1 0%, #38bdf8 100%); }
+    .bar-grad-amber { background: linear-gradient(90deg, #b45309 0%, #fbbf24 100%); }
+    .bar-grad-violet { background: linear-gradient(90deg, #6d28d9 0%, #a78bfa 100%); }
+    .bar-grad-rose { background: linear-gradient(90deg, #be123c 0%, #fb7185 100%); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) {
       .fade-in { animation: none; }
+      .interactive-tile:hover { transform: none; }
       html { scroll-behavior: auto; }
     }
   </style>
@@ -1335,7 +1430,7 @@
         </div>
 
         <!-- Theme Toggle -->
-        <button id="theme-toggle-btn" type="button" onclick="cycleTheme()" title="Switch theme (Dark / Light / Sepia)" class="px-2.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[#149b96] transition-colors cursor-pointer whitespace-nowrap">Dark</button>
+        <button id="theme-toggle-btn" type="button" onclick="cycleTheme()" title="Switch theme (Light / Dark / Sepia)" class="px-2.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[#0f9b8e] transition-colors cursor-pointer whitespace-nowrap">Light</button>
         <!-- Tour Trigger -->
         <button type="button" onclick="startTour()" class="px-3 py-1.5 rounded-full text-xs font-bold brand-bg text-white transition-colors cursor-pointer whitespace-nowrap">
           60s Tour
@@ -1997,20 +2092,20 @@
     function viewPitch() {
       return `
         <!-- Hero -->
-        <section class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 relative overflow-hidden">
+        <section class="rounded-3xl border border-[var(--border)] hero-aurora p-6 sm:p-8 relative overflow-hidden">
           <div class="max-w-3xl space-y-4">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold brand-soft">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border brand-soft">
               Seed / Partner Pitch Demo · Built on Live Codebase
             </span>
             <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-              The verified medical commons connecting <span class="brand-text">clinicians, research &amp; people</span> worldwide.
+              The verified medical commons connecting <span class="brand-gradient-text">clinicians, research &amp; people</span> worldwide.
             </h1>
             <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
               PULSE Med replaces fragmented social feeds and unverified health advice with a single trust-gated platform uniting authentic clinician networking, strictly ad-free drug &amp; R&amp;D alerts, 19-subject medical education, and neutral India-inbound medical care discovery.
             </p>
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
               <button type="button" onclick="startTour()" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold brand-bg text-white cursor-pointer">Start 60-Second Guided Tour</button>
-              <button type="button" onclick="navigate('feed')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[#149b96] cursor-pointer">Explore Live Feed</button>
+              <button type="button" onclick="navigate('feed')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[#0f9b8e] cursor-pointer">Explore Live Feed</button>
               <button type="button" onclick="navigate('drugs')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border rose-soft cursor-pointer">Ad-Free Drug Alerts</button>
             </div>
           </div>
@@ -2018,21 +2113,21 @@
 
         <!-- Problem -> Solution -> Trust Moat -->
         <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-2">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] elevated-card accent-top-rose p-5 space-y-2">
             <span class="text-xs font-bold uppercase tracking-wider text-rose-500">The Problem</span>
             <h2 class="text-base font-extrabold">Health noise &amp; broken trust</h2>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
               Patients drown in unverified reels and pharma-tinted feeds. Clinicians lack a single verified home bridging R&amp;D, live teaching, and safe cross-border discovery.
             </p>
           </div>
-          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-2">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] elevated-card accent-top-teal p-5 space-y-2">
             <span class="text-xs font-bold uppercase tracking-wider brand-text">The Product</span>
             <h2 class="text-base font-extrabold">6 core tabs + 4 trust pillars</h2>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
               Feed, Discussion, Tutorial, Learn (696 modules / 19 subjects), Assess, and Profile — extended by Research &amp; R&amp;D, Ad-Free Drug Safety, Medical Care (Tourism), and Trust &amp; Grievance.
             </p>
           </div>
-          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-2">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] elevated-card accent-top-emerald p-5 space-y-2">
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-500">The Trust Moat</span>
             <h2 class="text-base font-extrabold">Compliance built into code</h2>
             <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
@@ -2042,7 +2137,7 @@
         </section>
 
         <!-- Clickable Demo Map -->
-        <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+        <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] elevated-card p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-base font-extrabold">Interactive Capabilities (Click any card to test live)</h2>
             <span class="text-xs text-[var(--muted-foreground)]">Every flow in this demo runs interactively in-browser</span>
@@ -2058,7 +2153,7 @@
               ['assess', 'Clinical Quiz Engine', 'Answer 4 sample MCQs with instant rationales & module routing.', 'blue-soft', 'Live'],
               ['care', 'Medical Care (India)', 'Neutral NABH/JCI campus directory, cost ranges & e-Medical Visa links.', 'amber-soft', 'Phase 4 Demo']
             ].map(([route, title, desc, badgeCls, status]) => `
-              <button type="button" onclick="navigate('${route}')" class="text-left rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 hover:border-[#149b96] transition-colors cursor-pointer space-y-1.5">
+              <button type="button" onclick="navigate('${route}')" class="text-left rounded-2xl border border-[var(--border)] bg-[var(--background)] interactive-tile p-4 cursor-pointer space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-extrabold text-[var(--foreground)]">${title}</span>
                   <span class="text-xs font-semibold px-2 py-0.5 rounded-full border ${badgeCls}">${status}</span>
@@ -2070,14 +2165,14 @@
         </section>
 
         <!-- Illustrative Business Model & Unit Economics Sandbox -->
-        <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+        <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] elevated-card p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
             <div>
               <h2 class="text-base font-extrabold">Revenue Model &amp; Unit Economics Sandbox</h2>
               <p class="text-xs text-[var(--muted-foreground)]">Illustrative modeling assumptions only — not actual historical traction or revenue.</p>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
-              <button type="button" onclick="applyEconPreset('base')" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[#149b96] font-semibold cursor-pointer">Base (No Ads/Comm)</button>
+              <button type="button" onclick="applyEconPreset('base')" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[#0f9b8e] font-semibold cursor-pointer">Base (No Ads/Comm)</button>
               <button type="button" onclick="applyEconPreset('moderate')" class="px-2.5 py-1 rounded-full border brand-soft font-semibold cursor-pointer">+ Mod. Ads/Comm</button>
               <button type="button" onclick="applyEconPreset('high')" class="px-2.5 py-1 rounded-full border emerald-soft font-semibold cursor-pointer">+ High Case</button>
             </div>
@@ -2126,7 +2221,7 @@
               <div class="space-y-3">
                 <div class="flex items-baseline justify-between gap-2">
                   <span class="text-xs font-semibold text-[var(--muted-foreground)]">Modeled Monthly Platform Net Revenue</span>
-                  <span id="out-platform-mrr" class="text-2xl font-extrabold font-mono brand-text">—</span>
+                  <span id="out-platform-mrr" class="text-2xl font-extrabold font-mono brand-gradient-text">—</span>
                 </div>
                 <div class="flex items-baseline justify-between gap-2">
                   <span class="text-xs text-[var(--muted-foreground)]">Annualized Run-Rate (ARR, modeled)</span>
@@ -2139,27 +2234,27 @@
                 <div class="space-y-2 pt-2 border-t border-[var(--border)] text-xs">
                   <div>
                     <div class="flex justify-between mb-1"><span>Session Fee Share (1/3 of GMV; 2/3 to Creators)</span><span id="out-session-share" class="font-mono font-bold">—</span></div>
-                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-session" class="h-full brand-bg rounded-full" style="width:33%"></div></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-session" class="h-full bar-grad-teal rounded-full" style="width:33%"></div></div>
                   </div>
                   <div>
                     <div class="flex justify-between mb-1"><span>Hospital Directory Listings (@ ₹25k/campus)</span><span id="out-care-rev" class="font-mono font-bold">—</span></div>
-                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-care" class="h-full bg-emerald-500 rounded-full" style="width:20%"></div></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-care" class="h-full bar-grad-emerald rounded-full" style="width:20%"></div></div>
                   </div>
                   <div>
                     <div class="flex justify-between mb-1"><span>Pro Subscriptions (@ ₹299/mo)</span><span id="out-sub-rev" class="font-mono font-bold">—</span></div>
-                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-sub" class="h-full bg-blue-500 rounded-full" style="width:10%"></div></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-sub" class="h-full bar-grad-sky rounded-full" style="width:10%"></div></div>
                   </div>
                   <div>
                     <div class="flex justify-between mb-1"><span>Tour Guide Registrations (@ ₹100/mo)</span><span id="out-guide-rev" class="font-mono font-bold">—</span></div>
-                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-guide" class="h-full bg-amber-500 rounded-full" style="width:2%"></div></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-guide" class="h-full bar-grad-amber rounded-full" style="width:2%"></div></div>
                   </div>
                   <div>
                     <div class="flex justify-between mb-1"><span>Medical Tourism Commissions (Referral)</span><span id="out-comm-rev" class="font-mono font-bold">—</span></div>
-                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-comm" class="h-full bg-purple-500 rounded-full" style="width:2%"></div></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-comm" class="h-full bar-grad-violet rounded-full" style="width:2%"></div></div>
                   </div>
                   <div>
                     <div class="flex justify-between mb-1"><span>Isolated Sponsored Ads (Non-Safety Surfaces)</span><span id="out-ads-rev" class="font-mono font-bold">—</span></div>
-                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-ads" class="h-full bg-rose-500 rounded-full" style="width:2%"></div></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-ads" class="h-full bar-grad-rose rounded-full" style="width:2%"></div></div>
                   </div>
                 </div>
               </div>
@@ -3167,20 +3262,20 @@
     }
 
     // Theme persistence (works standalone in any browser)
-    const THEMES = ["dark", "light", "sepia"];
+    const THEMES = ["light", "dark", "sepia"];
     function applyTheme(mode) {
-      const m = THEMES.includes(mode) ? mode : "dark";
+      const m = THEMES.includes(mode) ? mode : "light";
       document.documentElement.setAttribute("data-theme", m);
-      try { localStorage.setItem("pulse_demo_theme", m); } catch {}
+      try { localStorage.setItem("pulse_demo_theme_v2", m); } catch {}
       const btn = document.getElementById("theme-toggle-btn");
-      if (btn) btn.textContent = m === "dark" ? "Dark" : m === "light" ? "Light" : "Sepia";
+      if (btn) btn.textContent = m === "light" ? "☀ Light" : m === "dark" ? "☾ Dark" : "▤ Sepia";
     }
     function cycleTheme() {
-      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
       const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
       applyTheme(next);
     }
-    try { applyTheme(localStorage.getItem("pulse_demo_theme") || "dark"); } catch { applyTheme("dark"); }
+    try { applyTheme(localStorage.getItem("pulse_demo_theme_v2") || "light"); } catch { applyTheme("light"); }
 
     // Initialize
     renderNav();
