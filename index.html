@@ -1,0 +1,3190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PULSE Med — Interactive Investor Pitch &amp; Product Demo</title>
+  <style id="pulse-tw-inline">
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-blue-500: oklch(62.3% 0.214 259.815);
+    --color-purple-500: oklch(62.7% 0.265 303.9);
+    --color-rose-500: oklch(64.5% 0.246 16.439);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-md: 28rem;
+    --container-xl: 36rem;
+    --container-3xl: 48rem;
+    --container-7xl: 80rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --tracking-tight: -0.025em;
+    --tracking-wider: 0.05em;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
+    --blur-sm: 8px;
+    --blur-md: 12px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .sticky {
+    position: sticky;
+  }
+  .inset-0 {
+    inset: 0px;
+  }
+  .top-0 {
+    top: 0px;
+  }
+  .top-20 {
+    top: calc(var(--spacing) * 20);
+  }
+  .right-0 {
+    right: 0px;
+  }
+  .right-3 {
+    right: calc(var(--spacing) * 3);
+  }
+  .right-4 {
+    right: calc(var(--spacing) * 4);
+  }
+  .bottom-4 {
+    bottom: calc(var(--spacing) * 4);
+  }
+  .left-3 {
+    left: calc(var(--spacing) * 3);
+  }
+  .z-40 {
+    z-index: 40;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .m-0 {
+    margin: 0px;
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
+  .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
+  .h-16 {
+    height: calc(var(--spacing) * 16);
+  }
+  .h-28 {
+    height: calc(var(--spacing) * 28);
+  }
+  .h-full {
+    height: 100%;
+  }
+  .max-h-56 {
+    max-height: calc(var(--spacing) * 56);
+  }
+  .max-h-64 {
+    max-height: calc(var(--spacing) * 64);
+  }
+  .max-h-\[88vh\] {
+    max-height: 88vh;
+  }
+  .w-2 {
+    width: calc(var(--spacing) * 2);
+  }
+  .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-8 {
+    width: calc(var(--spacing) * 8);
+  }
+  .w-64 {
+    width: calc(var(--spacing) * 64);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-3xl {
+    max-width: var(--container-3xl);
+  }
+  .max-w-7xl {
+    max-width: var(--container-7xl);
+  }
+  .max-w-xl {
+    max-width: var(--container-xl);
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .min-w-\[220px\] {
+    min-width: 220px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .transform {
+    transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-baseline {
+    align-items: baseline;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .gap-5 {
+    gap: calc(var(--spacing) * 5);
+  }
+  :where(.space-y-1 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-1\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-3 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-4 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-3xl {
+    border-radius: var(--radius-3xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-\[\#149b96\] {
+    border-color: #149b96;
+  }
+  .border-\[\#149b96\]\/50 {
+    border-color: color-mix(in oklab, #149b96 50%, transparent);
+  }
+  .border-\[var\(--border\)\] {
+    border-color: var(--border);
+  }
+  .border-transparent {
+    border-color: transparent;
+  }
+  .bg-\[\#0f7f7b\]\/10 {
+    background-color: color-mix(in oklab, #0f7f7b 10%, transparent);
+  }
+  .bg-\[\#0f7f7b\]\/15 {
+    background-color: color-mix(in oklab, #0f7f7b 15%, transparent);
+  }
+  .bg-\[var\(--background\)\] {
+    background-color: var(--background);
+  }
+  .bg-\[var\(--border\)\] {
+    background-color: var(--border);
+  }
+  .bg-\[var\(--card\)\] {
+    background-color: var(--card);
+  }
+  .bg-\[var\(--card\)\]\/50 {
+    background-color: var(--card);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--card) 50%, transparent);
+    }
+  }
+  .bg-\[var\(--card\)\]\/60 {
+    background-color: var(--card);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--card) 60%, transparent);
+    }
+  }
+  .bg-\[var\(--card\)\]\/95 {
+    background-color: var(--card);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--card) 95%, transparent);
+    }
+  }
+  .bg-amber-500 {
+    background-color: var(--color-amber-500);
+  }
+  .bg-black\/55 {
+    background-color: color-mix(in srgb, #000 55%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 55%, transparent);
+    }
+  }
+  .bg-blue-500 {
+    background-color: var(--color-blue-500);
+  }
+  .bg-emerald-500 {
+    background-color: var(--color-emerald-500);
+  }
+  .bg-purple-500 {
+    background-color: var(--color-purple-500);
+  }
+  .bg-rose-500 {
+    background-color: var(--color-rose-500);
+  }
+  .bg-slate-400 {
+    background-color: var(--color-slate-400);
+  }
+  .bg-gradient-to-br {
+    --tw-gradient-position: to bottom right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .from-\[\#0f7f7b\]\/30 {
+    --tw-gradient-from: color-mix(in oklab, #0f7f7b 30%, transparent);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .via-\[\#149b96\]\/15 {
+    --tw-gradient-via: color-mix(in oklab, #149b96 15%, transparent);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .to-transparent {
+    --tw-gradient-to: transparent;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .p-0 {
+    padding: 0px;
+  }
+  .p-1 {
+    padding: var(--spacing);
+  }
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .p-8 {
+    padding: calc(var(--spacing) * 8);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-5 {
+    padding-block: calc(var(--spacing) * 5);
+  }
+  .pt-1 {
+    padding-top: var(--spacing);
+  }
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+  .pb-3 {
+    padding-bottom: calc(var(--spacing) * 3);
+  }
+  .pb-16 {
+    padding-bottom: calc(var(--spacing) * 16);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-extrabold {
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+  .text-\[\#149b96\] {
+    color: #149b96;
+  }
+  .text-\[var\(--foreground\)\] {
+    color: var(--foreground);
+  }
+  .text-\[var\(--muted-foreground\)\] {
+    color: var(--muted-foreground);
+  }
+  .text-emerald-500 {
+    color: var(--color-emerald-500);
+  }
+  .text-rose-500 {
+    color: var(--color-rose-500);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .antialiased {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .accent-\[\#0f7f7b\] {
+    accent-color: #0f7f7b;
+  }
+  .opacity-40 {
+    opacity: 40%;
+  }
+  .opacity-60 {
+    opacity: 60%;
+  }
+  .shadow-2xl {
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-sm {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-xl {
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .outline {
+    outline-style: var(--tw-outline-style);
+    outline-width: 1px;
+  }
+  .filter {
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+  .backdrop-blur-md {
+    --tw-backdrop-blur: blur(var(--blur-md));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+  .backdrop-blur-sm {
+    --tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  @media (hover: hover) {
+    .hover\:border-\[\#149b96\]:hover {
+      border-color: #149b96;
+    }
+    .hover\:border-\[\#149b96\]\/50:hover {
+      border-color: color-mix(in oklab, #149b96 50%, transparent);
+    }
+    .hover\:border-rose-500\/40:hover {
+      border-color: color-mix(in srgb, oklch(64.5% 0.246 16.439) 40%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:border-rose-500\/40:hover {
+        border-color: color-mix(in oklab, var(--color-rose-500) 40%, transparent);
+      }
+    }
+    .hover\:bg-\[var\(--background\)\]:hover {
+      background-color: var(--background);
+    }
+    .hover\:text-\[var\(--foreground\)\]:hover {
+      color: var(--foreground);
+    }
+    .hover\:text-rose-500:hover {
+      color: var(--color-rose-500);
+    }
+    .hover\:underline:hover {
+      text-decoration-line: underline;
+    }
+    .hover\:opacity-90:hover {
+      opacity: 90%;
+    }
+  }
+  .focus\:outline-none:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  @media (width >= 40rem) {
+    .sm\:right-5 {
+      right: calc(var(--spacing) * 5);
+    }
+    .sm\:left-auto {
+      left: auto;
+    }
+    .sm\:inline-flex {
+      display: inline-flex;
+    }
+    .sm\:w-56 {
+      width: calc(var(--spacing) * 56);
+    }
+    .sm\:w-64 {
+      width: calc(var(--spacing) * 64);
+    }
+    .sm\:max-w-md {
+      max-width: var(--container-md);
+    }
+    .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sm\:p-5 {
+      padding: calc(var(--spacing) * 5);
+    }
+    .sm\:p-8 {
+      padding: calc(var(--spacing) * 8);
+    }
+    .sm\:px-5 {
+      padding-inline: calc(var(--spacing) * 5);
+    }
+    .sm\:text-4xl {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+    .sm\:text-base {
+      font-size: var(--text-base);
+      line-height: var(--tw-leading, var(--text-base--line-height));
+    }
+    .sm\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+  }
+  @media (width >= 48rem) {
+    .md\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .md\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 64rem) {
+    .lg\:col-span-2 {
+      grid-column: span 2 / span 2;
+    }
+    .lg\:flex {
+      display: flex;
+    }
+    .lg\:hidden {
+      display: none;
+    }
+    .lg\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lg\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .lg\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-outline-style: solid;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+    }
+  }
+}
+
+
+  :root {
+    --background: #0b1115;
+    --card: #121b22;
+    --border: #22323d;
+    --foreground: #eef5f7;
+    --muted-foreground: #9cb0bd;
+    --primary: #0f7f7b;
+    color-scheme: dark;
+  }
+  html[data-theme="light"] {
+    --background: #f4f7f8;
+    --card: #ffffff;
+    --border: #d5e0e5;
+    --foreground: #102027;
+    --muted-foreground: #506673;
+    --primary: #0f7f7b;
+    color-scheme: light;
+  }
+  html[data-theme="sepia"] {
+    --background: #f6f1e7;
+    --card: #fbf8f1;
+    --border: #ddd3c0;
+    --foreground: #2b2419;
+    --muted-foreground: #6b5e4a;
+    --primary: #0f7f7b;
+    color-scheme: light;
+  }
+  body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+</style>
+  <style>
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .brand-bg { background-color: #0f7f7b; }
+    .brand-bg:hover { background-color: #0d6e6a; }
+    .brand-text { color: #149b96; }
+    .brand-ring:focus { outline: none; box-shadow: 0 0 0 3px rgba(20, 155, 150, 0.28); }
+    .brand-border { border-color: rgba(20, 155, 150, 0.45); }
+    .brand-soft { background-color: rgba(20, 155, 150, 0.12); color: #149b96; }
+    .emerald-soft { background-color: rgba(16, 185, 129, 0.14); color: #10b981; border-color: rgba(16, 185, 129, 0.35); }
+    .amber-soft { background-color: rgba(245, 158, 11, 0.14); color: #d97706; border-color: rgba(245, 158, 11, 0.35); }
+    .rose-soft { background-color: rgba(244, 63, 94, 0.14); color: #e11d48; border-color: rgba(244, 63, 94, 0.35); }
+    .blue-soft { background-color: rgba(59, 130, 246, 0.14); color: #3b82f6; border-color: rgba(59, 130, 246, 0.35); }
+    .purple-soft { background-color: rgba(168, 85, 247, 0.14); color: #9333ea; border-color: rgba(168, 85, 247, 0.35); }
+    .neutral-soft { background-color: rgba(148, 163, 184, 0.14); color: var(--muted-foreground); border-color: var(--border); }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <button type="button" onclick="navigate('pitch')" class="flex items-center gap-2 shrink-0 cursor-pointer focus:outline-none">
+        <span class="w-8 h-8 rounded-full border-2 border-[#149b96] flex items-center justify-center bg-[#0f7f7b]/15">
+          <svg viewBox="0 0 100 100" class="w-4 h-4 text-[#149b96]" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="8,54 28,54 40,22 56,78 68,42 76,54 92,54" />
+          </svg>
+        </span>
+        <span class="text-sm sm:text-base font-extrabold tracking-tight">PULSE <span class="brand-text font-semibold">Med</span></span>
+      </button>
+
+      <!-- Desktop Primary Nav -->
+      <nav id="primary-nav" aria-label="Primary sections" class="hidden lg:flex items-center gap-1 p-1 rounded-full border border-[var(--border)] bg-[var(--background)]">
+        <!-- Populated by JS -->
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- More Dropdown -->
+        <div class="relative">
+          <button id="more-btn" type="button" onclick="toggleMoreMenu()" aria-expanded="false" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[#149b96] transition-colors cursor-pointer">
+            <span id="more-btn-label">More</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="more-menu" class="hidden absolute right-0 mt-2 w-64 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl p-1.5 z-50 fade-in">
+            <button type="button" onclick="navigate('research'); closeMoreMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[var(--background)] transition-colors cursor-pointer flex items-start gap-2.5">
+              <span class="text-xs font-bold px-1.5 py-0.5 rounded purple-soft border mt-0.5">R&amp;D</span>
+              <span>
+                <span class="block text-xs font-bold text-[var(--foreground)]">Research &amp; R&amp;D Hub</span>
+                <span class="block text-xs text-[var(--muted-foreground)]">AI-drafted PLS + 3★ review gate</span>
+              </span>
+            </button>
+            <button type="button" onclick="navigate('drugs'); closeMoreMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[var(--background)] transition-colors cursor-pointer flex items-start gap-2.5">
+              <span class="text-xs font-bold px-1.5 py-0.5 rounded rose-soft border mt-0.5">Rx</span>
+              <span>
+                <span class="block text-xs font-bold text-[var(--foreground)]">Drug Safety Feed</span>
+                <span class="block text-xs text-[var(--muted-foreground)]">Strictly ad-free batch alerts &amp; ADR</span>
+              </span>
+            </button>
+            <button type="button" onclick="navigate('care'); closeMoreMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[var(--background)] transition-colors cursor-pointer flex items-start gap-2.5">
+              <span class="text-xs font-bold px-1.5 py-0.5 rounded emerald-soft border mt-0.5">Care</span>
+              <span>
+                <span class="block text-xs font-bold text-[var(--foreground)]">Medical Care (Tourism)</span>
+                <span class="block text-xs text-[var(--muted-foreground)]">India-inbound NABH/JCI directory</span>
+              </span>
+            </button>
+            <button type="button" onclick="navigate('trust'); closeMoreMenu()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-[var(--background)] transition-colors cursor-pointer flex items-start gap-2.5">
+              <span class="text-xs font-bold px-1.5 py-0.5 rounded amber-soft border mt-0.5">SLA</span>
+              <span>
+                <span class="block text-xs font-bold text-[var(--foreground)]">Trust &amp; Grievance Desk</span>
+                <span class="block text-xs text-[var(--muted-foreground)]">IT Rules 2026 queue (2h/3h/36h/7d)</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" type="button" onclick="cycleTheme()" title="Switch theme (Dark / Light / Sepia)" class="px-2.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[#149b96] transition-colors cursor-pointer whitespace-nowrap">Dark</button>
+        <!-- Tour Trigger -->
+        <button type="button" onclick="startTour()" class="px-3 py-1.5 rounded-full text-xs font-bold brand-bg text-white transition-colors cursor-pointer whitespace-nowrap">
+          60s Tour
+        </button>
+
+        <!-- Active Role Status Pill -->
+        <button id="header-tier-btn" type="button" onclick="navigate('profile')" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] cursor-pointer hover:border-[#149b96]">
+          <!-- Updated by JS -->
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Tabs -->
+    <div id="mobile-nav" class="lg:hidden border-t border-[var(--border)] px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <!-- Populated by JS -->
+    </div>
+  </header>
+
+  <!-- Persistent Compliance & Demo Banner -->
+  <div class="border-b border-[var(--border)] bg-[var(--card)]/60">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-2 text-[var(--muted-foreground)]">
+        <span class="inline-flex items-center gap-1 font-bold text-[var(--foreground)] px-2 py-0.5 rounded-full brand-soft">Interactive Investor Demo</span>
+        <span>Representative sample data · Educational community platform, not medical advice.</span>
+      </div>
+      <span class="font-mono text-xs text-rose-500 font-semibold">Emergency: IN 112/108 · US 911 · UK 999</span>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main id="app-root" class="max-w-7xl mx-auto px-3 sm:px-5 py-5 pb-16 space-y-5 min-w-0">
+    <!-- Rendered dynamically -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--border)] bg-[var(--card)]/50">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-5 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+      <div>
+        <span class="font-bold text-[var(--foreground)]">PULSE Med</span> — Authentic Global Medical Commons · India-First DPDP &amp; IT Rules 2026 Architecture
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" onclick="navigate('trust')" class="hover:underline brand-text cursor-pointer font-semibold">Grievance Officer Desk</button>
+        <button type="button" onclick="navigate('drugs')" class="hover:underline brand-text cursor-pointer font-semibold">Ad-Free Drug Safety</button>
+        <a href="https://indianvisaonline.gov.in/evisa/" target="_blank" rel="noopener noreferrer" class="hover:underline">e-Medical Visa (Official)</a>
+        <a href="https://ipc.gov.in/PvPI/pv_home.html" target="_blank" rel="noopener noreferrer" class="hover:underline">PvPI ADR Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Guided 60s Investor Tour Bar -->
+  <div id="tour-bar" class="hidden fixed bottom-4 left-3 right-3 sm:left-auto sm:right-5 sm:max-w-md z-50 rounded-2xl border-2 border-[#149b96] bg-[var(--card)] shadow-2xl p-4 fade-in">
+    <div class="flex items-start justify-between gap-2 mb-2">
+      <div>
+        <span id="tour-step-badge" class="text-xs font-extrabold uppercase tracking-wider brand-text">Step 1 of 6</span>
+        <h3 id="tour-title" class="text-sm font-extrabold text-[var(--foreground)] mt-0.5"></h3>
+      </div>
+      <button type="button" onclick="endTour()" class="text-xs font-bold px-2 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Close</button>
+    </div>
+    <p id="tour-body" class="text-xs leading-relaxed text-[var(--muted-foreground)] mb-3"></p>
+    <div class="flex items-center justify-between gap-2">
+      <button type="button" onclick="prevTour()" id="tour-prev" class="px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] cursor-pointer">Back</button>
+      <div id="tour-dots" class="flex items-center gap-1.5"></div>
+      <button type="button" onclick="nextTour()" id="tour-next" class="px-3.5 py-1.5 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Next →</button>
+    </div>
+  </div>
+
+  <!-- Generic Modal Overlay -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div id="modal-content" class="w-full max-w-xl max-h-[88vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-2xl p-5 fade-in"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-20 right-4 z-50 rounded-xl border border-[#149b96]/50 bg-[var(--card)] shadow-xl px-4 py-2.5 text-xs font-semibold text-[var(--foreground)] fade-in"></div>
+
+  <script>
+    // =========================================================================
+    // STATE (100% client-side, zero network dependencies, illustrative seed data)
+    // =========================================================================
+    const state = {
+      route: 'pitch',
+      userTier: 0, // 0 = Common Public, 1 = Unverified Self-Declared, 3 = Verified Clinician (Demo Approved)
+      pendingVerification: null,
+      feedRole: 'all',
+      feedLens: 'all', // all | clinician | public
+      likedPostIds: new Set(['p1']),
+      bookmarkedPostIds: new Set(),
+      drugRegion: 'ALL',
+      drugSearch: '',
+      learnSearch: '',
+      quizAnswers: {},
+      activeDiscussionId: 'd1',
+      tourIndex: -1,
+      unitEcon: {
+        creators: 10000,
+        ticketInr: 250,
+        ticketsPerCreator: 100,
+        subscribers: 5000,
+        subPriceInr: 299,
+        partnerCampuses: 500,
+        campusFeeInr: 25000,
+        tourGuides: 1000,
+        guideFeeInr: 100,
+        tourismCommissionInr: 0,
+        isolatedAdsInr: 0
+      },
+      posts: [
+        {
+          id: 'p1',
+          author: 'Dr. Kavya Nair, PhD',
+          handle: '@drkavyanair',
+          role: 'researcher',
+          roleLabel: 'Researcher',
+          stars: 3,
+          institution: 'NIMHANS Neurobiology Wing',
+          postKind: 'research_digest',
+          jurisdiction: 'GLOBAL',
+          lens: 'both',
+          evidence: 'systematic_review',
+          canonicalId: 'PMID:39418204',
+          sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/',
+          sgi: false,
+          coi: false,
+          title: 'Early SGLT2i initiation in acute decompensated heart failure: mortality & renal trajectory synthesis',
+          body: 'Pooled meta-analysis across 4 multinational RCTs shows early stabilization dosing improves 90-day composite outcomes without excess eGFR dip beyond expected hemodynamic shifts.',
+          patientSummary: 'Plain-language view: Starting this kidney-and-heart-protective pill before leaving the hospital helps patients breathe easier and lowers repeat hospital stays — always under doctor monitoring.',
+          likes: 48,
+          comments: [
+            { author: 'Dr. Andrea Chen', stars: 3, role: 'Doctor', text: 'Important to document volume status and ketoacidosis precautions on discharge.' }
+          ],
+          time: '2h ago'
+        },
+        {
+          id: 'p2',
+          author: 'Prof. K. N. Vikram',
+          handle: '@profvikram',
+          role: 'professor',
+          roleLabel: 'Professor',
+          stars: 3,
+          institution: 'AIIMS Academic Medicine',
+          postKind: 'clinical_case',
+          jurisdiction: 'IN',
+          lens: 'clinician',
+          evidence: 'case_report',
+          canonicalId: 'DE-ID Verified',
+          sourceUrl: '',
+          sgi: false,
+          coi: false,
+          deIdConfirmed: true,
+          title: 'Anion-gap metabolic acidosis with Delta-Delta ratio > 2.0 (De-identified teaching rounds)',
+          body: 'Patient identifiers fully removed. Bedside ABG: pH 7.28, HCO3 14, Na 138, Cl 96. Calculate AG and Delta-Delta before concluding isolated high-AG metabolic acidosis — look for concurrent metabolic alkalosis from protracted vomiting.',
+          patientSummary: 'Teaching case for clinicians and medical students interpreting blood acid-base tests.',
+          likes: 64,
+          comments: [
+            { author: 'Dr. Rohan Verma', stars: 3, role: 'PG Student', text: 'Great reminder! Always check albumin correction for AG too.' }
+          ],
+          time: '5h ago'
+        },
+        {
+          id: 'p3',
+          author: 'PULSE Pharmacovigilance Desk',
+          handle: '@pulsesafety',
+          role: 'doctor',
+          roleLabel: 'Verified Desk',
+          stars: 3,
+          institution: 'Ad-Free Regulatory Index',
+          postKind: 'pharmacovigilance_alert',
+          jurisdiction: 'US',
+          lens: 'both',
+          evidence: 'regulatory_alert',
+          canonicalId: 'Lot N24131X1',
+          sourceUrl: 'https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program',
+          sgi: false,
+          coi: false,
+          title: 'Batch-specific Cefdinir 300mg capsules recall notice (CGMP Deviations)',
+          body: 'Only listed lot/NDC numbers are affected — do not abruptly stop prescribed antibiotics without consulting the prescribing physician or pharmacist. Cross-check lot numbers directly against the official FDA enforcement report.',
+          patientSummary: 'Only one specific batch is recalled. Check the printed lot number on your bottle and speak with your pharmacist before stopping treatment.',
+          likes: 91,
+          comments: [],
+          time: '8h ago'
+        },
+        {
+          id: 'p4',
+          author: 'Aarav Menon',
+          handle: '@aarav_m',
+          role: 'public',
+          roleLabel: 'Unverified Self-Declared Contributor',
+          stars: 1,
+          institution: 'Community Member (Self-Declared)',
+          postKind: 'community_note',
+          jurisdiction: 'IN',
+          lens: 'public',
+          evidence: null,
+          canonicalId: '',
+          sourceUrl: '',
+          sgi: true,
+          coi: true,
+          title: 'Illustrated explainer: how pulse oximeters read SpO2 (AI-generated diagram)',
+          body: 'Sharing a simplified visual diagram created with an AI illustration tool to help families understand finger oximeter readings at home. Sponsored equipment loan disclosed.',
+          patientSummary: 'Shows how transparent SGI (synthetic media) and COI disclosures keep public posts accountable, while 1-Star accounts carry neutral badges and cannot host clinical sessions.',
+          likes: 19,
+          comments: [],
+          time: '1d ago'
+        }
+      ],
+      discussions: [
+        {
+          id: 'd1',
+          title: 'Approach to Refractory Septic Shock & Vasopressor Timing',
+          subject: 'Internal Medicine',
+          host: 'Prof. K. N. Vikram',
+          hostRole: 'Professor · 3★',
+          live: true,
+          ticketInr: 499,
+          viewers: 42,
+          messages: [
+            { author: 'Prof. K. N. Vikram', stars: 3, role: 'Host', text: 'Welcome everyone. Share your threshold for adding vasopressin to norepinephrine in persistent shock.' },
+            { author: 'Dr. Rohan Verma', stars: 3, role: 'PG Resident', text: 'Typically when NE reaches 0.25–0.5 mcg/kg/min rather than escalating to high-dose monotherapy.' }
+          ]
+        },
+        {
+          id: 'd2',
+          title: 'ATLS Primary Survey & Massive Transfusion 1:1:1 Pitfalls',
+          subject: 'Surgery & Trauma',
+          host: 'Dr. Andrea Chen',
+          hostRole: 'Doctor · 3★',
+          live: true,
+          ticketInr: 0,
+          viewers: 31,
+          messages: [
+            { author: 'Dr. Andrea Chen', stars: 3, role: 'Host', text: 'Free community grand rounds — drop your trauma resuscitation questions below.' }
+          ]
+        },
+        {
+          id: 'd3',
+          title: 'BPaLM Regimen Monitoring & Adverse Event Triage (NTEP)',
+          subject: 'Community Medicine',
+          host: 'Dr. Kavya Nair, PhD',
+          hostRole: 'Researcher · 3★',
+          live: false,
+          ticketInr: 299,
+          viewers: 18,
+          messages: [
+            { author: 'Dr. Kavya Nair, PhD', stars: 3, role: 'Host', text: 'Scheduled session covering QTc, peripheral neuropathy, and myelosuppression monitoring.' }
+          ]
+        }
+      ],
+      tutorials: [
+        { id: 't1', title: 'Bedside Carpal Tunnel Ultrasound & Median Nerve Sweep', subject: 'Anatomy', host: 'Prof. K. N. Vikram', duration: '42 min', priceInr: 399, views: 318, free: false },
+        { id: 't2', title: 'ECG Interpretation: STEMI Equivalents & De Winter Pattern', subject: 'Medicine', host: 'Dr. Andrea Chen', duration: '55 min', priceInr: 0, views: 890, free: true },
+        { id: 't3', title: 'MgSO4 Toxicity Bedside Checks (Pritchard vs Zuspan)', subject: 'OBGYN', host: 'Dr. Meera Iyer', duration: '28 min', priceInr: 299, views: 204, free: false },
+        { id: 't4', title: 'Understanding Drug Labels & Reporting ADRs to PvPI', subject: 'Public Literacy', host: 'PULSE Safety Desk', duration: '18 min', priceInr: 0, views: 1240, free: true }
+      ],
+      researchPapers: [
+        {
+          id: 'r1',
+          source: 'PubMed / NEJM',
+          status: 'approved', // ai_draft | approved
+          reviewer: 'Dr. Kavya Nair, PhD (3★)',
+          title: 'Combination Therapy & Ambulatory Monitoring in Resistant Hypertension',
+          doi: 'DOI:10.1056/demo-001',
+          tier: 'RCT (CONSORT)',
+          preprint: false,
+          clinicianNote: 'Fixed-dose triple low-dose therapy improved 12-week SBP control versus stepwise uptitration with comparable electrolyte adverse events.',
+          aiDraftPls: 'Taking one small pill that combines three gentle blood pressure medicines lowered blood pressure faster than increasing one medicine slowly — ask your doctor if this option fits you.',
+          approvedPls: 'Verified 3★ Clinician Summary: One combined low-dose blood pressure tablet achieved steadier readings at 12 weeks in this randomized trial. Do not change prescriptions without a clinician reviewing kidney function and potassium levels.'
+        },
+        {
+          id: 'r2',
+          source: 'medRxiv Preprint',
+          status: 'ai_draft',
+          reviewer: null,
+          title: 'Rapid Point-of-Care Dengue NS1 + Multiplex Biomarker Risk Stratification',
+          doi: 'DOI:10.1101/demo-preprint-002',
+          tier: 'Preprint · Not Peer-Reviewed',
+          preprint: true,
+          clinicianNote: 'Preliminary single-center cohort (n=412) proposes an early warning score for plasma leakage; external validation pending.',
+          aiDraftPls: 'AI-Drafted (Pending 3★ Review): An early study suggests a quick blood test could spot severe dengue warning signs sooner. This paper has NOT yet been peer-reviewed and is not ready to guide care.',
+          approvedPls: 'Verified 3★ Clinician Summary: Promising single-center preprint requiring peer review and multi-center validation before clinical adoption. Follow established fluid-monitoring guidelines.'
+        },
+        {
+          id: 'r3',
+          source: 'ClinicalTrials.gov v2',
+          status: 'approved',
+          reviewer: 'Dr. Andrea Chen (3★)',
+          title: 'Phase III Trial: Oral Factor XIa Inhibitor vs Standard Anticoagulation (Recruiting)',
+          doi: 'NCT0000DEMO3',
+          tier: 'Active Clinical Trial',
+          preprint: false,
+          clinicianNote: 'Multi-region recruitment open across accredited academic centers for non-valvular atrial fibrillation stroke prevention.',
+          aiDraftPls: 'A worldwide study is testing a newer blood thinner designed to lower clot risk with fewer bleeding issues.',
+          approvedPls: 'Verified 3★ Clinician Summary: Patients interested in clinical trial participation should review eligibility criteria with a treating cardiologist. Standard anticoagulants remain the proven baseline today.'
+        }
+      ],
+      drugAlerts: [
+        {
+          id: 'da1',
+          region: 'IN',
+          authority: 'CDSCO / PvPI',
+          priority: 'HIGH PRIORITY',
+          schedule: 'Schedule H1',
+          drug: 'Amoxicillin + Clavulanic Acid Suspension (Illustrative Alert)',
+          batch: 'Sample Batch #IN-DEMO-402 · Mfg 04/2026',
+          reason: 'Not-of-Standard-Quality (Assay Deviation) flagged in routine state lab sampling.',
+          action: 'Quarantine matching batch only; verify vial/carton batch number before dispensing.',
+          adrUrl: 'https://ipc.gov.in/PvPI/pv_home.html',
+          adrLabel: 'Report ADR to PvPI / IPC (India)'
+        },
+        {
+          id: 'da2',
+          region: 'US',
+          authority: 'US FDA / openFDA',
+          priority: 'HIGH PRIORITY',
+          schedule: 'Schedule Rx',
+          drug: 'Cefdinir 300mg Capsules',
+          batch: 'Lot N24131X1 (Exp. 11/30/2026)',
+          reason: 'CGMP Deviations — voluntary enforcement recall scoped to specific lot/NDC.',
+          action: 'Check exact lot/NDC against official FDA enforcement record before dispensing or stopping therapy.',
+          adrUrl: 'https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program',
+          adrLabel: 'Report to FDA MedWatch'
+        },
+        {
+          id: 'da3',
+          region: 'GLOBAL',
+          authority: 'WHO VigiBase / Medical Product Alert',
+          priority: 'WATCHLIST',
+          schedule: 'OTC / Syrup',
+          drug: 'Contaminated Pediatric Syrup Excipient Warning',
+          batch: 'Multiple jurisdictions — check WHO alert bulletin',
+          reason: 'Diethylene glycol / ethylene glycol screening reminder for manufacturers & pharmacists.',
+          action: 'Source pediatric liquid formulations strictly from verified supply chains and licensed pharmacies.',
+          adrUrl: 'https://www.vigiaccess.org/',
+          adrLabel: 'WHO VigiAccess Index'
+        },
+        {
+          id: 'da4',
+          region: 'UK',
+          authority: 'UK MHRA',
+          priority: 'CLASS 2 RECALL',
+          schedule: 'Schedule Rx',
+          drug: 'Amlodipine 5mg Tablets (Sample Packaging Alert)',
+          batch: 'Batch UK-DEMO-119',
+          reason: 'Blister carton artwork mismatch affecting patient leaflet readability.',
+          action: 'Pharmacists should dispense unaffected packs and instruct patients not to miss daily doses.',
+          adrUrl: 'https://yellowcard.mhra.gov.uk/',
+          adrLabel: 'Report to UK Yellow Card'
+        },
+        {
+          id: 'da5',
+          region: 'EU',
+          authority: 'EMA PRAC Safety Signal',
+          priority: 'LABEL UPDATE',
+          schedule: 'Schedule Rx',
+          drug: 'GLP-1 Receptor Agonist Perioperative Aspiration Notice',
+          batch: 'Class-wide label update (no recall)',
+          reason: 'Updated anesthesia fasting counseling for patients undergoing elective general anesthesia.',
+          action: 'Flag active GLP-1 use during pre-op assessment per anesthesia society protocols.',
+          adrUrl: 'https://www.adrreports.eu/en/index.html',
+          adrLabel: 'EMA Suspected ADR Portal'
+        }
+      ],
+      hospitals: [
+        {
+          id: 'h1',
+          name: 'Aster Medcity — Kochi Campus (Sample Listing)',
+          city: 'Kochi, Kerala, India',
+          accreditations: ['NABH Accredited', 'JCI Accredited', 'ABDM HFR Ready'],
+          specialties: ['Cardiac Sciences', 'Liver Transplant', 'Neuro-Oncology'],
+          indicativeCost: 'CABG est. $5,200 – $7,800 · Knee Replacement $4,800 – $6,900',
+          note: 'Indicative package range only. Final quote provided directly by the hospital international desk.'
+        },
+        {
+          id: 'h2',
+          name: 'Indraprastha Tertiary Center — New Delhi Campus (Sample)',
+          city: 'New Delhi, India',
+          accreditations: ['NABH Accredited', 'ABDM HFR Ready'],
+          specialties: ['Orthopedics', 'Oncology', 'IVF & Reproductive Medicine'],
+          indicativeCost: 'Hip Replacement est. $5,500 – $7,500 · TAVR consult available',
+          note: 'Campus-scoped accreditation verified before public launch. Zero visa guarantee or escrow.'
+        },
+        {
+          id: 'h3',
+          name: 'Southern Heart & Renal Institute — Chennai Campus (Sample)',
+          city: 'Chennai, Tamil Nadu, India',
+          accreditations: ['NABH Accredited', 'JCI Accredited'],
+          specialties: ['Nephrology', 'Interventional Cardiology', 'Robotic Urology'],
+          indicativeCost: 'Valve Repair est. $6,000 – $9,200 · Robotic Surgery $5,000 – $8,000',
+          note: 'Direct patient-to-hospital inquiry routing with explicit DPDP/GDPR Art. 9 record consent.'
+        }
+      ],
+      learnModules: [
+        { id: 'm1', subject: 'Anatomy', title: 'Median Nerve (C5–T1) & Compression Syndromes', pivot: 'Pronator teres, AIN (OK sign loss), and Carpal Tunnel (palmar cutaneous branch spared!).', pitfall: 'Do not confuse palmar cutaneous sparing in CTS with proximal pronator teres palsy.', pyq: 'NEET PG 2026 & INICET May 2026 Recalls synced' },
+        { id: 'm2', subject: 'Medicine', title: 'Heart Failure (HFrEF GDMT), ACS & CKD', pivot: '4-pillar GDMT: ARNI/ACEi, evidence-based Beta-Blocker, MRA, and SGLT2 inhibitor.', pitfall: 'Initiate cautiously with potassium and eGFR monitoring; avoid triple RAAS blockade.', pyq: 'NEET PG 2026 & FMGE Jan 2026 Recalls synced' },
+        { id: 'm3', subject: 'Surgery', title: 'ATLS Primary Survey, Airway & Massive Transfusion', pivot: 'ABCDE order, surgical cricothyroidotomy, 1:1:1 balanced transfusion, early TXA (<3h).', pitfall: 'Delaying hemorrhage control for non-essential CT imaging in unstable trauma.', pyq: 'NEET PG 2026 & INICET Nov 2025 Recalls synced' },
+        { id: 'm4', subject: 'Community Medicine', title: 'Tuberculosis (NTEP), BPaLM & Ni-kshay', pivot: 'Molecular CBNAAT/TrueNat upfront testing, daily FDC, BPaLM shorter DR-TB regimen.', pitfall: 'Forgetting QTc/neuropathy monitoring during bedaquiline/linezolid therapy.', pyq: 'FMGE Jan 2026 & NEET PG 2025 Recalls synced' },
+        { id: 'm5', subject: 'OBGYN', title: 'Preeclampsia, Eclampsia (MgSO4) & HELLP', pivot: 'IV labetalol/hydralazine for severe HTN; MgSO4 seizure prophylaxis (Pritchard/Zuspan).', pitfall: 'Missing patellar reflex loss, respiratory depression (<16/min), or oliguria signs of toxicity.', pyq: 'NEET PG 2026 & FMGE July 2025 Recalls synced' },
+        { id: 'm6', subject: 'Pediatrics', title: 'Immunization (NIS), Cold Chain, VVM & IMNCI', pivot: 'ILR at +2°C to +8°C; shake test detects freeze damage; discard if VVM reaches stage 3/4.', pitfall: 'Reusing open-vial policy on reconstituted live vaccines beyond 4 hours.', pyq: 'INICET May 2026 & NEET PG 2025 Recalls synced' }
+      ],
+      quizQuestions: [
+        {
+          id: 'q1', moduleId: 'm1', subject: 'Anatomy', tag: 'NEET PG 2026 Recall Style',
+          prompt: 'A 46-year-old typist has nocturnal paresthesia over the lateral 3.5 digits with thenar wasting. Sensation over the central palm is PRESERVED. Which branch explains this sparing?',
+          options: [
+            'Palmar cutaneous branch of median nerve (arises proximal to flexor retinaculum)',
+            'Recurrent muscular branch of median nerve',
+            'Anterior interosseous nerve',
+            'Deep branch of ulnar nerve'
+          ],
+          correct: 0,
+          rationale: 'The palmar cutaneous branch travels superficial to the flexor retinaculum, so central palmar sensation is spared in classic carpal tunnel syndrome.'
+        },
+        {
+          id: 'q2', moduleId: 'm2', subject: 'Medicine', tag: 'INICET Pattern',
+          prompt: 'Which drug class is part of foundational 4-pillar GDMT for symptomatic HFrEF even in patients WITHOUT diabetes?',
+          options: [
+            'Non-dihydropyridine calcium channel blocker (verapamil)',
+            'SGLT2 inhibitor (dapagliflozin or empagliflozin)',
+            'Long-acting oral nitrate monotherapy',
+            'Routine NSAID adjunct'
+          ],
+          correct: 1,
+          rationale: 'SGLT2 inhibitors reduce cardiovascular mortality and heart failure hospitalizations in HFrEF regardless of glycemic status.'
+        },
+        {
+          id: 'q3', moduleId: 'm3', subject: 'Surgery', tag: 'ATLS Trauma',
+          prompt: 'In an unstable trauma patient triggering Massive Transfusion Protocol, what balanced ratio is targeted?',
+          options: [
+            '4:1:0 PRBC : FFP : Platelets',
+            '1:1:1 PRBC : FFP : Platelets with early TXA (<3 hours)',
+            'Crystalloid bolus 5 L before any blood products',
+            'Whole platelets only'
+          ],
+          correct: 1,
+          rationale: 'Balanced 1:1:1 resuscitation with early tranexamic acid combats the lethal triad (acidosis, hypothermia, coagulopathy).'
+        },
+        {
+          id: 'q4', moduleId: 'm5', subject: 'OBGYN', tag: 'Bedside Safety',
+          prompt: 'Which bedside sign is the EARLIEST clinical indicator of magnesium sulfate toxicity during eclampsia management?',
+          options: [
+            'Cardiac arrest',
+            'Loss of deep tendon (patellar) reflexes',
+            'Hypertension rebound',
+            'Hyperglycemia'
+          ],
+          correct: 1,
+          rationale: 'Loss of deep tendon reflexes occurs first (~7–10 mEq/L), before respiratory depression and cardiac arrest. Antidote: IV calcium gluconate.'
+        }
+      ],
+      reports: [
+        { id: 'GRV-2026-104', category: 'Health Misinformation / Unsafe Claim', sla: '36-hour SLA', status: 'Under 3★ Review', target: 'Sample Flagged Post #882', due: '2026-12-31 18:00 IST' },
+        { id: 'GRV-2026-109', category: 'Undisclosed Pharma Promotion', sla: '36-hour SLA', status: 'Queued', target: 'Sample Reel #419', due: '2026-12-31 21:00 IST' }
+      ]
+    };
+
+    const PRIMARY_TABS = [
+      { key: 'pitch', label: 'Pitch' },
+      { key: 'feed', label: 'Feed' },
+      { key: 'discussion', label: 'Discussion' },
+      { key: 'tutorial', label: 'Tutorial' },
+      { key: 'learn', label: 'Learn' },
+      { key: 'assess', label: 'Assess' },
+      { key: 'profile', label: 'Profile' }
+    ];
+
+    const TOUR_STEPS = [
+      { route: 'pitch', title: '1. The Thesis & Unit Economics', body: 'PULSE Med unifies verified clinical networking, ad-free drug/R&D safety feeds, 19-subject medical education, and neutral India-inbound care discovery. Scroll below to test the illustrative unit-economics sandbox.' },
+      { route: 'feed', title: '2. Authentic Provenance Feed', body: 'Toggle between Clinician and Public lenses, notice 3★ verified vs neutral 1★ self-declared badges, and open the Composer to test the mandatory Clinical Case de-identification gate.' },
+      { route: 'profile', title: '3. Interactive Verification Gate', body: 'Switch between 0★, 1★, and 3★ tiers to watch clinical badges & session hosting lock/unlock across the app. Try entering a 12-digit Aadhaar number — it is rejected (UIDAI OVSE hygiene).' },
+      { route: 'research', title: '4. AI-Drafted R&D Translation Gate', body: 'Auto-ingested literature generates plain-language drafts labeled "Pending 3★ Review" until an approved clinician signs off — zero hallucinated unreviewed advice.' },
+      { route: 'drugs', title: '5. Strictly Ad-Free Drug Safety Feed', body: 'Zero pharma sponsorship inside Drug Safety & R&D. Filter by India (CDSCO/PvPI), US FDA, WHO, UK MHRA, or EU EMA — with exact lot/batch targeting and official ADR portal linkouts.' },
+      { route: 'care', title: '6. India-Inbound Care & Grievance Desk', body: 'Neutral hospital directory with campus-scoped NABH/JCI badges and indicative pricing — no visa guarantees or escrow. Use More → Trust & Grievance Desk to file a live IT Rules 2026 SLA ticket.' }
+    ];
+
+    const SLA_MAP = {
+      'ncii_csam': { label: 'NCII / CSAM / Severe Harm', sla: '2-hour SLA', hours: 2 },
+      'sgi_impersonation': { label: 'Synthetic Media / Impersonation / Legal Order', sla: '3-hour SLA', hours: 3 },
+      'misinfo_pharma': { label: 'Health Misinformation / Undisclosed Pharma Promo', sla: '36-hour SLA', hours: 36 },
+      'general': { label: 'General Grievance / Appeals', sla: '24h ack · 7-day SLA', hours: 168 }
+    };
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function tierBadgeHtml(stars, roleLabel) {
+      if (stars === 3) {
+        const cls = roleLabel?.includes('Research') ? 'purple-soft'
+          : roleLabel?.includes('Professor') ? 'rose-soft'
+          : roleLabel?.includes('PG') ? 'emerald-soft'
+          : 'blue-soft';
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold border ${cls}">✓ ${esc(roleLabel || 'Verified Clinician')} · ★★★</span>`;
+      }
+      if (stars === 1) {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold border neutral-soft">★ Unverified Self-Declared Contributor</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold border neutral-soft">Common Public · Untagged</span>`;
+    }
+
+    function canHost() { return state.userTier === 3; }
+
+    function formatInr(n) {
+      return '₹' + Math.round(n).toLocaleString('en-IN');
+    }
+
+    // =========================================================================
+    // NAVIGATION & CHROME
+    // =========================================================================
+    function renderNav() {
+      const isMore = ['research', 'drugs', 'care', 'trust'].includes(state.route);
+      const desktop = document.getElementById('primary-nav');
+      desktop.innerHTML = PRIMARY_TABS.map(t => {
+        const active = !isMore && state.route === t.key;
+        return `<button type="button" onclick="navigate('${t.key}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${active ? 'brand-bg text-white shadow-sm' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">${t.label}</button>`;
+      }).join('');
+
+      const mobile = document.getElementById('mobile-nav');
+      const allMobile = [...PRIMARY_TABS, { key: 'research', label: 'R&D' }, { key: 'drugs', label: 'Drugs' }, { key: 'care', label: 'Care' }, { key: 'trust', label: 'Trust' }];
+      mobile.innerHTML = allMobile.map(t => {
+        const active = state.route === t.key;
+        return `<button type="button" onclick="navigate('${t.key}')" class="px-3 py-1 rounded-full text-xs font-semibold shrink-0 cursor-pointer border ${active ? 'brand-bg text-white border-transparent' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">${t.label}</button>`;
+      }).join('');
+
+      const moreBtn = document.getElementById('more-btn');
+      const moreLbl = document.getElementById('more-btn-label');
+      if (isMore) {
+        moreLbl.textContent = { research: 'R&D Hub', drugs: 'Drugs', care: 'Care', trust: 'Trust' }[state.route];
+        moreBtn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold brand-bg text-white border border-transparent cursor-pointer';
+      } else {
+        moreLbl.textContent = 'More';
+        moreBtn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[#149b96] transition-colors cursor-pointer';
+      }
+
+      const tierBtn = document.getElementById('header-tier-btn');
+      if (state.userTier === 3) {
+        tierBtn.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>3★ Verified Host</span>`;
+      } else if (state.userTier === 1) {
+        tierBtn.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>1★ Self-Declared</span>`;
+      } else {
+        tierBtn.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>0★ Public</span>`;
+      }
+    }
+
+    function toggleMoreMenu() {
+      const m = document.getElementById('more-menu');
+      const btn = document.getElementById('more-btn');
+      const open = m.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!open));
+    }
+    function closeMoreMenu() {
+      document.getElementById('more-menu').classList.add('hidden');
+      document.getElementById('more-btn').setAttribute('aria-expanded', 'false');
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#more-btn') && !e.target.closest('#more-menu')) closeMoreMenu();
+    });
+
+    function navigate(route) {
+      state.route = route;
+      renderNav();
+      renderView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // GUIDED TOUR
+    // =========================================================================
+    function startTour() {
+      state.tourIndex = 0;
+      applyTourStep();
+    }
+    function endTour() {
+      state.tourIndex = -1;
+      document.getElementById('tour-bar').classList.add('hidden');
+    }
+    function nextTour() {
+      if (state.tourIndex < TOUR_STEPS.length - 1) {
+        state.tourIndex++;
+        applyTourStep();
+      } else {
+        endTour();
+        showToast('Tour complete — feel free to explore any tab!');
+      }
+    }
+    function prevTour() {
+      if (state.tourIndex > 0) {
+        state.tourIndex--;
+        applyTourStep();
+      }
+    }
+    function applyTourStep() {
+      const step = TOUR_STEPS[state.tourIndex];
+      navigate(step.route);
+      document.getElementById('tour-bar').classList.remove('hidden');
+      document.getElementById('tour-step-badge').textContent = `Step ${state.tourIndex + 1} of ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-body').textContent = step.body;
+      document.getElementById('tour-prev').disabled = state.tourIndex === 0;
+      document.getElementById('tour-prev').classList.toggle('opacity-40', state.tourIndex === 0);
+      document.getElementById('tour-next').textContent = state.tourIndex === TOUR_STEPS.length - 1 ? 'Finish ✓' : 'Next →';
+      document.getElementById('tour-dots').innerHTML = TOUR_STEPS.map((_, i) =>
+        `<span class="w-2 h-2 rounded-full ${i === state.tourIndex ? 'brand-bg' : 'bg-[var(--border)]'}"></span>`
+      ).join('');
+    }
+
+    // =========================================================================
+    // MODAL HELPERS
+    // =========================================================================
+    function openModal(html) {
+      document.getElementById('modal-content').innerHTML = html;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+    document.getElementById('modal-overlay').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-overlay') closeModal();
+    });
+
+    // =========================================================================
+    // VIEW ROUTER
+    // =========================================================================
+    function renderView() {
+      const root = document.getElementById('app-root');
+      const map = {
+        pitch: viewPitch,
+        feed: viewFeed,
+        discussion: viewDiscussion,
+        tutorial: viewTutorial,
+        learn: viewLearn,
+        assess: viewAssess,
+        profile: viewProfile,
+        research: viewResearch,
+        drugs: viewDrugs,
+        care: viewCare,
+        trust: viewTrust
+      };
+      root.innerHTML = `<div class="fade-in space-y-5">${(map[state.route] || viewPitch)()}</div>`;
+      if (state.route === 'pitch') updateUnitEconOutputs();
+    }
+
+    // =========================================================================
+    // 1. PITCH OVERVIEW + UNIT ECONOMICS SANDBOX
+    // =========================================================================
+    function viewPitch() {
+      return `
+        <!-- Hero -->
+        <section class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 relative overflow-hidden">
+          <div class="max-w-3xl space-y-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold brand-soft">
+              Seed / Partner Pitch Demo · Built on Live Codebase
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              The verified medical commons connecting <span class="brand-text">clinicians, research &amp; people</span> worldwide.
+            </h1>
+            <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+              PULSE Med replaces fragmented social feeds and unverified health advice with a single trust-gated platform uniting authentic clinician networking, strictly ad-free drug &amp; R&amp;D alerts, 19-subject medical education, and neutral India-inbound medical care discovery.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button type="button" onclick="startTour()" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold brand-bg text-white cursor-pointer">Start 60-Second Guided Tour</button>
+              <button type="button" onclick="navigate('feed')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[#149b96] cursor-pointer">Explore Live Feed</button>
+              <button type="button" onclick="navigate('drugs')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border rose-soft cursor-pointer">Ad-Free Drug Alerts</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Problem -> Solution -> Trust Moat -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-500">The Problem</span>
+            <h2 class="text-base font-extrabold">Health noise &amp; broken trust</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Patients drown in unverified reels and pharma-tinted feeds. Clinicians lack a single verified home bridging R&amp;D, live teaching, and safe cross-border discovery.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider brand-text">The Product</span>
+            <h2 class="text-base font-extrabold">6 core tabs + 4 trust pillars</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Feed, Discussion, Tutorial, Learn (696 modules / 19 subjects), Assess, and Profile — extended by Research &amp; R&amp;D, Ad-Free Drug Safety, Medical Care (Tourism), and Trust &amp; Grievance.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-500">The Trust Moat</span>
+            <h2 class="text-base font-extrabold">Compliance built into code</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Hard 3★-only hosting gate, zero raw Aadhaar storage (UIDAI OVSE), zero ads in Drug Safety/R&amp;D, IT Rules 2026 SLA desk (2h/3h/36h/7d), and DPDP-ready consent architecture.
+            </p>
+          </div>
+        </section>
+
+        <!-- Clickable Demo Map -->
+        <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold">Interactive Capabilities (Click any card to test live)</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Every flow in this demo runs interactively in-browser</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${[
+              ['feed', 'Community Feed', 'Clinician vs Public lens, provenance tags, mandatory case de-ID gate.', 'emerald-soft', 'Live'],
+              ['profile', 'Verification Gate', 'Switch 0★ / 1★ / 3★ tiers live + Aadhaar-blocking OVSE input check.', 'blue-soft', 'Live'],
+              ['drugs', 'Drug Safety Feed', 'Strictly ad-free multi-region recalls with batch precision & ADR links.', 'rose-soft', 'Live'],
+              ['research', 'R&D Translation Hub', 'AI-drafted Plain-Language Summary pending 3★ clinician sign-off.', 'purple-soft', 'Phase 3 Demo'],
+              ['discussion', 'Live Discussions', '2/3 Creator · 1/3 Platform NEFT payout split + verified hosting gate.', 'amber-soft', 'Live'],
+              ['learn', 'Learn & 19 Subjects', 'Curriculum explorer covering 696 modules & 2025/2026 PYQ updates.', 'emerald-soft', 'Live'],
+              ['assess', 'Clinical Quiz Engine', 'Answer 4 sample MCQs with instant rationales & module routing.', 'blue-soft', 'Live'],
+              ['care', 'Medical Care (India)', 'Neutral NABH/JCI campus directory, cost ranges & e-Medical Visa links.', 'amber-soft', 'Phase 4 Demo']
+            ].map(([route, title, desc, badgeCls, status]) => `
+              <button type="button" onclick="navigate('${route}')" class="text-left rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 hover:border-[#149b96] transition-colors cursor-pointer space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-[var(--foreground)]">${title}</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded-full border ${badgeCls}">${status}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${desc}</p>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Illustrative Business Model & Unit Economics Sandbox -->
+        <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+            <div>
+              <h2 class="text-base font-extrabold">Revenue Model &amp; Unit Economics Sandbox</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Illustrative modeling assumptions only — not actual historical traction or revenue.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <button type="button" onclick="applyEconPreset('base')" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-[#149b96] font-semibold cursor-pointer">Base (No Ads/Comm)</button>
+              <button type="button" onclick="applyEconPreset('moderate')" class="px-2.5 py-1 rounded-full border brand-soft font-semibold cursor-pointer">+ Mod. Ads/Comm</button>
+              <button type="button" onclick="applyEconPreset('high')" class="px-2.5 py-1 rounded-full border emerald-soft font-semibold cursor-pointer">+ High Case</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="space-y-3 text-xs">
+              <label class="block space-y-1">
+                <span class="flex justify-between font-semibold"><span>Verified Hosting Creators (monthly)</span><span id="lbl-creators" class="font-mono brand-text">${state.unitEcon.creators.toLocaleString('en-IN')}</span></span>
+                <input id="inp-creators" type="range" min="100" max="20000" step="100" value="${state.unitEcon.creators}" oninput="setEcon('creators', this.value)" class="w-full accent-[#0f7f7b]" />
+              </label>
+              <label class="block space-y-1">
+                <span class="flex justify-between font-semibold"><span>Avg Paid Tickets / Creator / Month</span><span id="lbl-tickets" class="font-mono brand-text">${state.unitEcon.ticketsPerCreator}</span></span>
+                <input id="inp-tickets" type="range" min="5" max="200" step="5" value="${state.unitEcon.ticketsPerCreator}" oninput="setEcon('ticketsPerCreator', this.value)" class="w-full accent-[#0f7f7b]" />
+              </label>
+              <label class="block space-y-1">
+                <span class="flex justify-between font-semibold"><span>Avg Ticket Price (INR)</span><span id="lbl-price" class="font-mono brand-text">₹${state.unitEcon.ticketInr}</span></span>
+                <input id="inp-price" type="range" min="50" max="1500" step="25" value="${state.unitEcon.ticketInr}" oninput="setEcon('ticketInr', this.value)" class="w-full accent-[#0f7f7b]" />
+              </label>
+              <label class="block space-y-1">
+                <span class="flex justify-between font-semibold"><span>Pro Learner Subscribers (@ ₹299/mo)</span><span id="lbl-subs" class="font-mono brand-text">${state.unitEcon.subscribers.toLocaleString('en-IN')}</span></span>
+                <input id="inp-subs" type="range" min="100" max="50000" step="100" value="${state.unitEcon.subscribers}" oninput="setEcon('subscribers', this.value)" class="w-full accent-[#0f7f7b]" />
+              </label>
+              <label class="block space-y-1">
+                <span class="flex justify-between font-semibold"><span>Verified Hospital Partner Campuses (@ ₹25k/mo)</span><span id="lbl-campuses" class="font-mono brand-text">${state.unitEcon.partnerCampuses}</span></span>
+                <input id="inp-campuses" type="range" min="0" max="1000" step="10" value="${state.unitEcon.partnerCampuses}" oninput="setEcon('partnerCampuses', this.value)" class="w-full accent-[#0f7f7b]" />
+              </label>
+              <label class="block space-y-1">
+                <span class="flex justify-between font-semibold"><span>Registered Medical Tour Guides (@ ₹100/mo)</span><span id="lbl-guides" class="font-mono brand-text">${state.unitEcon.tourGuides.toLocaleString('en-IN')}</span></span>
+                <input id="inp-guides" type="range" min="0" max="5000" step="50" value="${state.unitEcon.tourGuides}" oninput="setEcon('tourGuides', this.value)" class="w-full accent-[#0f7f7b]" />
+              </label>
+              <label class="block space-y-1">
+                <span class="flex justify-between font-semibold"><span>Medical Tourism Commissions / Month (INR)</span><span id="lbl-comm" class="font-mono brand-text">₹${state.unitEcon.tourismCommissionInr.toLocaleString('en-IN')}</span></span>
+                <input id="inp-comm" type="range" min="0" max="5000000" step="100000" value="${state.unitEcon.tourismCommissionInr}" oninput="setEcon('tourismCommissionInr', this.value)" class="w-full accent-[#0f7f7b]" />
+              </label>
+              <label class="block space-y-1">
+                <span class="flex justify-between font-semibold"><span>Isolated Sponsored Ads / Month (INR)</span><span id="lbl-ads" class="font-mono brand-text">₹${state.unitEcon.isolatedAdsInr.toLocaleString('en-IN')}</span></span>
+                <input id="inp-ads" type="range" min="0" max="50000000" step="500000" value="${state.unitEcon.isolatedAdsInr}" oninput="setEcon('isolatedAdsInr', this.value)" class="w-full accent-[#0f7f7b]" />
+              </label>
+              <p class="text-xs text-[var(--muted-foreground)] pt-1">
+                Hard policy rule: <strong>Zero pharma ads or sponsored placement</strong> inside Drug Safety Feed or R&amp;D Alerts. Sponsored pharma/hospital units are strictly isolated &amp; labeled.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="text-xs font-semibold text-[var(--muted-foreground)]">Modeled Monthly Platform Net Revenue</span>
+                  <span id="out-platform-mrr" class="text-2xl font-extrabold font-mono brand-text">—</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="text-xs text-[var(--muted-foreground)]">Annualized Run-Rate (ARR, modeled)</span>
+                  <span id="out-arr" class="text-sm font-bold font-mono text-[var(--foreground)]">—</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                  <span>Session GMV (Gross Ticket Volume)</span>
+                  <span id="out-gmv" class="font-mono font-semibold text-[var(--foreground)]">—</span>
+                </div>
+                <div class="space-y-2 pt-2 border-t border-[var(--border)] text-xs">
+                  <div>
+                    <div class="flex justify-between mb-1"><span>Session Fee Share (1/3 of GMV; 2/3 to Creators)</span><span id="out-session-share" class="font-mono font-bold">—</span></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-session" class="h-full brand-bg rounded-full" style="width:33%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-1"><span>Hospital Directory Listings (@ ₹25k/campus)</span><span id="out-care-rev" class="font-mono font-bold">—</span></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-care" class="h-full bg-emerald-500 rounded-full" style="width:20%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-1"><span>Pro Subscriptions (@ ₹299/mo)</span><span id="out-sub-rev" class="font-mono font-bold">—</span></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-sub" class="h-full bg-blue-500 rounded-full" style="width:10%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-1"><span>Tour Guide Registrations (@ ₹100/mo)</span><span id="out-guide-rev" class="font-mono font-bold">—</span></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-guide" class="h-full bg-amber-500 rounded-full" style="width:2%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-1"><span>Medical Tourism Commissions (Referral)</span><span id="out-comm-rev" class="font-mono font-bold">—</span></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-comm" class="h-full bg-purple-500 rounded-full" style="width:2%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-1"><span>Isolated Sponsored Ads (Non-Safety Surfaces)</span><span id="out-ads-rev" class="font-mono font-bold">—</span></div>
+                    <div class="h-2 rounded-full bg-[var(--border)] overflow-hidden"><div id="bar-ads" class="h-full bg-rose-500 rounded-full" style="width:2%"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-[var(--border)] flex justify-between text-xs">
+                <span class="text-[var(--muted-foreground)]">Modeled Creator Payout Pool (2/3 GMV)</span>
+                <span id="out-creator-pool" class="font-mono font-bold text-emerald-500">—</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Execution Roadmap -->
+        <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <h2 class="text-base font-extrabold">Execution Roadmap (Actual Repo Status)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="rounded-xl border emerald-soft p-3.5 space-y-1">
+              <div class="font-extrabold">Phase 1 · Hardened ✓</div>
+              <p class="text-[var(--muted-foreground)]">UI redesign, Firestore rules lockdown, 3★-only verification gate, XSS fixes, schema &amp; CI pipeline.</p>
+            </div>
+            <div class="rounded-xl border emerald-soft p-3.5 space-y-1">
+              <div class="font-extrabold">Phase 2 · Shipped ✓</div>
+              <p class="text-[var(--muted-foreground)]">URL routing, structured provenance/SGI/COI badges, live openFDA + curated drug alerts, IT Rules 2026 desk.</p>
+            </div>
+            <div class="rounded-xl border blue-soft p-3.5 space-y-1">
+              <div class="font-extrabold">Phase 3 · Next</div>
+              <p class="text-[var(--muted-foreground)]">Dedicated R&amp;D ingestion worker (PubMed/CT.gov/medRxiv), AI-PLS review queue, chapters &amp; notifications.</p>
+            </div>
+            <div class="rounded-xl border neutral-soft p-3.5 space-y-1">
+              <div class="font-extrabold">Phase 4 · Planned</div>
+              <p class="text-[var(--muted-foreground)]">Live NABH/JCI campus DB, DPDP Art. 9 vault, PWA offline mode, and 10 languages (HI, ML, TA, TE, BN, MR, AR, ES, FR).</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function setEcon(key, val) {
+      state.unitEcon[key] = Number(val);
+      updateUnitEconOutputs();
+    }
+
+    function applyEconPreset(mode) {
+      if (mode === 'base') {
+        state.unitEcon.tourismCommissionInr = 0;
+        state.unitEcon.isolatedAdsInr = 0;
+      } else if (mode === 'moderate') {
+        state.unitEcon.tourismCommissionInr = 1000000;
+        state.unitEcon.isolatedAdsInr = 5000000;
+      } else if (mode === 'high') {
+        state.unitEcon.tourismCommissionInr = 3000000;
+        state.unitEcon.isolatedAdsInr = 15000000;
+      }
+      const c = document.getElementById('inp-comm');
+      const a = document.getElementById('inp-ads');
+      if (c) c.value = String(state.unitEcon.tourismCommissionInr);
+      if (a) a.value = String(state.unitEcon.isolatedAdsInr);
+      updateUnitEconOutputs();
+    }
+
+    function updateUnitEconOutputs() {
+      const e = state.unitEcon;
+      const gmv = e.creators * e.ticketsPerCreator * e.ticketInr;
+      const creatorPool = gmv * (2 / 3);
+      const sessionShare = gmv * (1 / 3);
+      const subRev = e.subscribers * e.subPriceInr;
+      const careRev = e.partnerCampuses * e.campusFeeInr;
+      const guideRev = e.tourGuides * e.guideFeeInr;
+      const commRev = e.tourismCommissionInr;
+      const adsRev = e.isolatedAdsInr;
+      const total = Math.max(1, sessionShare + subRev + careRev + guideRev + commRev + adsRev);
+
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      set('lbl-creators', e.creators.toLocaleString('en-IN'));
+      set('lbl-tickets', e.ticketsPerCreator);
+      set('lbl-price', '₹' + e.ticketInr);
+      set('lbl-subs', e.subscribers.toLocaleString('en-IN'));
+      set('lbl-campuses', e.partnerCampuses.toLocaleString('en-IN'));
+      set('lbl-guides', e.tourGuides.toLocaleString('en-IN'));
+      set('lbl-comm', formatInr(commRev));
+      set('lbl-ads', formatInr(adsRev));
+      set('out-gmv', formatInr(gmv));
+      set('out-platform-mrr', formatInr(total));
+      set('out-arr', formatInr(total * 12));
+      set('out-session-share', formatInr(sessionShare));
+      set('out-sub-rev', formatInr(subRev));
+      set('out-care-rev', formatInr(careRev));
+      set('out-guide-rev', formatInr(guideRev));
+      set('out-comm-rev', formatInr(commRev));
+      set('out-ads-rev', formatInr(adsRev));
+      set('out-creator-pool', formatInr(creatorPool));
+
+      const bar = (id, amt) => {
+        const el = document.getElementById(id);
+        if (el) el.style.width = amt <= 0 ? '0%' : `${Math.max(2, Math.round((amt / total) * 100))}%`;
+      };
+      bar('bar-session', sessionShare);
+      bar('bar-care', careRev);
+      bar('bar-sub', subRev);
+      bar('bar-guide', guideRev);
+      bar('bar-comm', commRev);
+      bar('bar-ads', adsRev);
+    }
+
+    // =========================================================================
+    // 2. COMMUNITY FEED
+    // =========================================================================
+    function viewFeed() {
+      const filtered = state.posts.filter(p => {
+        if (state.feedRole !== 'all' && p.role !== state.feedRole) return false;
+        if (state.feedLens === 'clinician' && p.lens === 'public') return false;
+        if (state.feedLens === 'public' && p.lens === 'clinician') return false;
+        return true;
+      });
+
+      return `
+        <section class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider brand-text">Global Medical Commons</span>
+              <h1 class="text-2xl font-extrabold mt-0.5">Medical Community Feed</h1>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">Structured provenance, explicit audience lenses, SGI/COI disclosures, and mandatory clinical case de-identification.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openComposerModal()" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">+ New Structured Post</button>
+              <button type="button" onclick="navigate('drugs')" class="px-4 py-2 rounded-full text-xs font-bold border rose-soft cursor-pointer">Drug Alerts</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[['all','All'],['researcher','Researcher'],['professor','Professor'],['doctor','Doctor'],['public','Self-Declared / Public']].map(([k, lbl]) => `
+                <button type="button" onclick="state.feedRole='${k}'; renderView()" class="px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer ${state.feedRole === k ? 'brand-bg text-white border-transparent' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">${lbl}</button>
+              `).join('')}
+            </div>
+            <div class="inline-flex items-center gap-1 p-1 rounded-full border border-[var(--border)] bg-[var(--background)]">
+              ${[['all','All Views'],['clinician','Clinician'],['public','Public']].map(([k, lbl]) => `
+                <button type="button" onclick="state.feedLens='${k}'; renderView()" class="px-3 py-1 rounded-full text-xs font-semibold cursor-pointer ${state.feedLens === k ? 'brand-bg text-white' : 'text-[var(--muted-foreground)]'}">${lbl}</button>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 space-y-4">
+            ${filtered.length === 0 ? `
+              <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-8 text-center text-xs text-[var(--muted-foreground)]">
+                No posts match this filter combination. Switch back to <strong>All Views</strong> or publish a new post.
+              </div>
+            ` : filtered.map(p => {
+              const liked = state.likedPostIds.has(p.id);
+              const saved = state.bookmarkedPostIds.has(p.id);
+              return `
+                <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-sm font-extrabold">${esc(p.author)}</span>
+                        ${tierBadgeHtml(p.stars, p.roleLabel)}
+                      </div>
+                      <p class="text-xs text-[var(--muted-foreground)]">${esc(p.institution)} · ${esc(p.time)}</p>
+                    </div>
+                    <button type="button" onclick="openReportFor('${esc(p.title)}')" class="text-xs font-semibold px-2.5 py-1 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] hover:text-rose-500 hover:border-rose-500/40 cursor-pointer">Report</button>
+                  </div>
+
+                  <!-- Provenance Chips -->
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-bold px-2 py-0.5 rounded-full border blue-soft">${esc(p.jurisdiction)}</span>
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full border neutral-soft">${esc(p.postKind.replace(/_/g,' '))}</span>
+                    ${p.canonicalId ? `<span class="text-xs font-mono px-2 py-0.5 rounded-full border emerald-soft">${esc(p.canonicalId)}</span>` : ''}
+                    ${p.sgi ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full border purple-soft">AI / Synthetic Media (SGI)</span>` : ''}
+                    ${p.coi ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full border amber-soft">COI Disclosed</span>` : ''}
+                    ${p.deIdConfirmed ? `<span class="text-xs font-bold px-2 py-0.5 rounded-full border emerald-soft">PHI De-ID Attested</span>` : ''}
+                  </div>
+
+                  <div class="space-y-1.5">
+                    <h2 class="text-base font-extrabold leading-snug">${esc(p.title)}</h2>
+                    <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${state.feedLens === 'public' && p.patientSummary ? esc(p.patientSummary) : esc(p.body)}</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border)] text-xs">
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="toggleLike('${p.id}')" class="px-3 py-1 rounded-full border cursor-pointer font-semibold ${liked ? 'rose-soft' : 'border-[var(--border)] text-[var(--muted-foreground)]'}">♥ ${p.likes + (liked ? 1 : 0)}</button>
+                      <button type="button" onclick="openCommentModal('${p.id}')" class="px-3 py-1 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] hover:border-[#149b96] cursor-pointer font-semibold">Comment (${p.comments.length})</button>
+                      <button type="button" onclick="toggleBookmark('${p.id}')" class="px-3 py-1 rounded-full border cursor-pointer font-semibold ${saved ? 'brand-soft brand-border' : 'border-[var(--border)] text-[var(--muted-foreground)]'}">${saved ? 'Saved ★' : 'Save'}</button>
+                    </div>
+                    ${p.sourceUrl ? `<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="brand-text font-semibold hover:underline">Primary Source ↗</a>` : ''}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Right Rail -->
+          <aside class="space-y-4">
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--muted-foreground)]">Your Active Demo Identity</span>
+                <button type="button" onclick="navigate('profile')" class="text-xs brand-text font-bold hover:underline cursor-pointer">Switch</button>
+              </div>
+              <div>${tierBadgeHtml(state.userTier, state.userTier === 3 ? 'Doctor' : '')}</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                ${state.userTier === 3
+                  ? '3★ Verified Medical ID active — you can publish clinical badges and initiate Discussions or Tutorials.'
+                  : 'Unverified & 1★ self-declared accounts can read, comment, and join, but cannot receive clinical badges or host sessions.'}
+              </p>
+              <button type="button" onclick="navigate('profile')" class="w-full py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Manage Verification (Profile)</button>
+            </div>
+
+            <div class="rounded-2xl border emerald-soft p-4 space-y-1.5">
+              <div class="text-xs font-extrabold">Zero Ads in Safety &amp; R&amp;D</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Commercial sponsorships are structurally separated from pharmacovigilance alerts and R&amp;D summaries.</p>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function toggleLike(id) {
+      if (state.likedPostIds.has(id)) state.likedPostIds.delete(id);
+      else state.likedPostIds.add(id);
+      renderView();
+    }
+    function toggleBookmark(id) {
+      if (state.bookmarkedPostIds.has(id)) state.bookmarkedPostIds.delete(id);
+      else state.bookmarkedPostIds.add(id);
+      renderView();
+    }
+
+    function openComposerModal() {
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold">Publish Structured Community Post</h2>
+            <button type="button" onclick="closeModal()" class="text-xs font-bold px-2 py-1 border border-[var(--border)] rounded-lg cursor-pointer">✕</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <label class="space-y-1">
+              <span class="font-semibold">Post Kind</span>
+              <select id="cmp-kind" onchange="document.getElementById('cmp-deid-wrap').classList.toggle('hidden', this.value !== 'clinical_case')" class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-2">
+                <option value="community_note">Community Note</option>
+                <option value="clinical_case">Clinical Case (De-ID Required)</option>
+                <option value="research_digest">Research Digest</option>
+                <option value="drug_update">Drug Update</option>
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span class="font-semibold">Jurisdiction</span>
+              <select id="cmp-jur" class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-2">
+                <option value="IN">India (IN)</option>
+                <option value="GLOBAL">Global (WHO)</option>
+                <option value="US">United States (US)</option>
+                <option value="UK">United Kingdom (UK)</option>
+                <option value="EU">European Union (EU)</option>
+              </select>
+            </label>
+          </div>
+          <input id="cmp-title" type="text" placeholder="Headline..." class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs brand-ring" />
+          <textarea id="cmp-body" rows="3" placeholder="Share concise evidence-based context..." class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs brand-ring"></textarea>
+          <input id="cmp-doi" type="text" placeholder="DOI / PMID / Batch # (optional)" class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs font-mono brand-ring" />
+          <div class="flex flex-wrap gap-3 text-xs">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="cmp-sgi" type="checkbox" class="accent-[#0f7f7b]"/> AI / Synthetic Media (SGI)</label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer"><input id="cmp-coi" type="checkbox" class="accent-[#0f7f7b]"/> Conflict of Interest Disclosed</label>
+          </div>
+          <div id="cmp-deid-wrap" class="hidden rounded-xl border amber-soft p-3 text-xs">
+            <label class="inline-flex items-start gap-2 cursor-pointer">
+              <input id="cmp-deid" type="checkbox" class="mt-0.5 accent-[#0f7f7b]" />
+              <span><strong>Mandatory:</strong> I confirm patient PHI / identifiers are removed or consented (400 DEID_ATTESTATION_REQUIRED otherwise).</span>
+            </label>
+          </div>
+          <p id="cmp-err" class="hidden text-xs font-bold text-rose-500"></p>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs font-semibold border border-[var(--border)] cursor-pointer">Cancel</button>
+            <button type="button" onclick="submitPost()" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Publish Post</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function submitPost() {
+      const kind = document.getElementById('cmp-kind').value;
+      const jur = document.getElementById('cmp-jur').value;
+      const title = document.getElementById('cmp-title').value.trim();
+      const body = document.getElementById('cmp-body').value.trim();
+      const doi = document.getElementById('cmp-doi').value.trim();
+      const sgi = document.getElementById('cmp-sgi').checked;
+      const coi = document.getElementById('cmp-coi').checked;
+      const deId = document.getElementById('cmp-deid')?.checked;
+      const err = document.getElementById('cmp-err');
+
+      if (!title || !body) {
+        err.textContent = 'Please add both a headline and body.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (kind === 'clinical_case' && !deId) {
+        err.textContent = 'Blocked (400 DEID_ATTESTATION_REQUIRED): Check the PHI de-identification attestation first.';
+        err.classList.remove('hidden');
+        return;
+      }
+      state.posts.unshift({
+        id: 'p_' + Date.now(),
+        author: state.userTier === 3 ? 'Dr. Demo Reviewer' : 'Demo Community Member',
+        handle: '@investor_demo',
+        role: state.userTier === 3 ? 'doctor' : 'public',
+        roleLabel: state.userTier === 3 ? 'Doctor' : 'Unverified Self-Declared Contributor',
+        stars: state.userTier,
+        institution: state.userTier === 3 ? 'Verified Demo Hospital' : 'Common Public',
+        postKind: kind,
+        jurisdiction: jur,
+        lens: 'both',
+        canonicalId: doi,
+        sourceUrl: '',
+        sgi,
+        coi,
+        deIdConfirmed: kind === 'clinical_case',
+        title,
+        body,
+        likes: 0,
+        comments: [],
+        time: 'Just now'
+      });
+      closeModal();
+      state.feedRole = 'all';
+      state.feedLens = 'all';
+      renderView();
+      showToast('Published with server-stamped provenance & active verification tier!');
+    }
+
+    function openCommentModal(postId) {
+      const p = state.posts.find(x => x.id === postId);
+      if (!p) return;
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-extrabold">${esc(p.title)}</h2>
+            <button type="button" onclick="closeModal()" class="text-xs font-bold px-2 py-1 border border-[var(--border)] rounded-lg cursor-pointer">✕</button>
+          </div>
+          <div class="space-y-2 max-h-56 overflow-y-auto">
+            ${p.comments.length === 0 ? '<p class="text-xs text-[var(--muted-foreground)]">No comments yet — be the first.</p>' : p.comments.map(c => `
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-xs space-y-1">
+                <div class="font-bold">${esc(c.author)} ${tierBadgeHtml(c.stars, c.role)}</div>
+                <p class="text-[var(--muted-foreground)]">${esc(c.text)}</p>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex gap-2">
+            <input id="cmt-text" type="text" placeholder="Add a respectful, evidence-based comment..." class="flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs brand-ring" />
+            <button type="button" onclick="submitComment('${p.id}')" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Post</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function submitComment(postId) {
+      const p = state.posts.find(x => x.id === postId);
+      const val = document.getElementById('cmt-text').value.trim();
+      if (!p || !val) return;
+      p.comments.push({
+        author: state.userTier === 3 ? 'Dr. Demo Reviewer' : 'Demo Member',
+        stars: state.userTier,
+        role: state.userTier === 3 ? 'Doctor' : 'Public',
+        text: val
+      });
+      openCommentModal(postId);
+      renderView();
+    }
+
+    // =========================================================================
+    // 3. DISCUSSION
+    // =========================================================================
+    function viewDiscussion() {
+      const active = state.discussions.find(d => d.id === state.activeDiscussionId) || state.discussions[0];
+      return `
+        <section class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold">Live Clinical Discussions</h1>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">Structured case debates led by verified 3★ faculty &amp; doctors across 19 specialties.</p>
+            </div>
+            <button type="button" onclick="handleHostAction('discussion')" class="px-4 py-2 rounded-full text-xs font-bold cursor-pointer ${canHost() ? 'brand-bg text-white' : 'border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">
+              ${canHost() ? '+ Start Verified Discussion' : '🔒 Host (Requires 3★)'}
+            </button>
+          </div>
+          <!-- Locked 2/3 · 1/3 NEFT Payout Banner -->
+          <div class="rounded-xl border amber-soft px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+            <span><strong>Transparent Creator Economy:</strong> Paid sessions split <strong>2/3 Creator · 1/3 Platform</strong> via NEFT payout settlement.</span>
+            <span class="font-mono font-bold">Server-Verified Tickets</span>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="space-y-3">
+            ${state.discussions.map(d => `
+              <button type="button" onclick="state.activeDiscussionId='${d.id}'; renderView()" class="w-full text-left rounded-2xl border p-4 cursor-pointer transition-colors space-y-1.5 ${d.id === active.id ? 'border-[#149b96] bg-[#0f7f7b]/10' : 'border-[var(--border)] bg-[var(--card)] hover:border-[#149b96]/50'}">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-full border ${d.live ? 'rose-soft' : 'neutral-soft'}">${d.live ? '● LIVE' : 'Scheduled'}</span>
+                  <span class="text-xs font-mono font-bold">${d.ticketInr === 0 ? 'Free' : '₹' + d.ticketInr}</span>
+                </div>
+                <div class="text-sm font-extrabold">${esc(d.title)}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${esc(d.host)} · ${d.viewers} watching</div>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="lg:col-span-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+                <div>
+                  <span class="text-xs font-bold brand-text">${esc(active.subject)}</span>
+                  <h2 class="text-base font-extrabold">${esc(active.title)}</h2>
+                  <p class="text-xs text-[var(--muted-foreground)]">Hosted by ${esc(active.host)} (${esc(active.hostRole)})</p>
+                </div>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-full border emerald-soft">${active.ticketInr === 0 ? 'Open Entry' : `2/3 Creator = ₹${Math.round(active.ticketInr * 2 / 3)}`}</span>
+              </div>
+              <div class="space-y-2.5 max-h-64 overflow-y-auto">
+                ${active.messages.map(m => `
+                  <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-xs space-y-1">
+                    <div class="font-bold flex flex-wrap items-center gap-2">${esc(m.author)} ${tierBadgeHtml(m.stars, m.role)}</div>
+                    <p class="text-[var(--muted-foreground)] leading-relaxed">${esc(m.text)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="flex gap-2 pt-2 border-t border-[var(--border)]">
+              <input id="disc-msg" type="text" placeholder="Join the live room discussion..." class="flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs brand-ring" />
+              <button type="button" onclick="sendDiscMsg('${active.id}')" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Send</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function sendDiscMsg(id) {
+      const inp = document.getElementById('disc-msg');
+      const txt = inp?.value.trim();
+      const d = state.discussions.find(x => x.id === id);
+      if (!txt || !d) return;
+      d.messages.push({
+        author: state.userTier === 3 ? 'Dr. Demo Reviewer' : 'Demo Attendee',
+        stars: state.userTier,
+        role: state.userTier === 3 ? 'Doctor' : 'Public',
+        text: txt
+      });
+      renderView();
+    }
+
+    function handleHostAction(kind) {
+      if (!canHost()) {
+        openModal(`
+          <div class="space-y-3">
+            <h2 class="text-base font-extrabold text-rose-500">403 · VERIFIED_TAG_REQUIRED</h2>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Only <strong>3★ Verified Medical Professionals</strong> can initiate Discussions or Tutorials. Unverified (0★) and self-declared (1★) accounts may freely watch, learn, and comment.
+            </p>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs border border-[var(--border)] cursor-pointer">Close</button>
+              <button type="button" onclick="closeModal(); navigate('profile')" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Switch to 3★ in Profile</button>
+            </div>
+          </div>
+        `);
+        return;
+      }
+      openModal(`
+        <div class="space-y-3">
+          <h2 class="text-base font-extrabold">Launch Verified ${kind === 'discussion' ? 'Discussion' : 'Tutorial'}</h2>
+          <input id="host-title" type="text" placeholder="Session title..." class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs brand-ring" />
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <input id="host-subj" type="text" value="Internal Medicine" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2" />
+            <input id="host-price" type="number" min="0" value="299" placeholder="Ticket INR (0 = Free)" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2" />
+          </div>
+          <div class="rounded-xl border amber-soft p-2.5 text-xs">2/3 Creator · 1/3 Platform NEFT payout split applies to paid sessions.</div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs border border-[var(--border)] cursor-pointer">Cancel</button>
+            <button type="button" onclick="confirmHost('${kind}')" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Go Live</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmHost(kind) {
+      const title = document.getElementById('host-title').value.trim();
+      const subj = document.getElementById('host-subj').value.trim() || 'Medicine';
+      const price = Math.max(0, Number(document.getElementById('host-price').value) || 0);
+      if (!title) return;
+      if (kind === 'discussion') {
+        const id = 'd_' + Date.now();
+        state.discussions.unshift({
+          id, title, subject: subj, host: 'Dr. Demo Reviewer', hostRole: 'Doctor · 3★',
+          live: true, ticketInr: price, viewers: 1,
+          messages: [{ author: 'Dr. Demo Reviewer', stars: 3, role: 'Host', text: 'Session started! Welcome attendees.' }]
+        });
+        state.activeDiscussionId = id;
+      } else {
+        state.tutorials.unshift({
+          id: 't_' + Date.now(), title, subject: subj, host: 'Dr. Demo Reviewer',
+          duration: 'LIVE NOW', priceInr: price, views: 1, free: price === 0
+        });
+      }
+      closeModal();
+      renderView();
+      showToast('Live session created with verified 3★ host badge!');
+    }
+
+    // =========================================================================
+    // 4. TUTORIAL STUDIO
+    // =========================================================================
+    function viewTutorial() {
+      return `
+        <section class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-extrabold">Tutorial Studio</h1>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">Structured video workshops, ultrasound sweeps, and public health literacy series.</p>
+            </div>
+            <button type="button" onclick="handleHostAction('tutorial')" class="px-4 py-2 rounded-full text-xs font-bold cursor-pointer ${canHost() ? 'brand-bg text-white' : 'border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">
+              ${canHost() ? '+ Create Tutorial' : '🔒 Host (Requires 3★)'}
+            </button>
+          </div>
+          <div class="rounded-xl border amber-soft px-4 py-2.5 text-xs">
+            <strong>Creator Revenue Share:</strong> Paid tutorials preserve the <strong>2/3 Creator · 1/3 Platform</strong> NEFT payout banner across creation flows.
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          ${state.tutorials.map(t => `
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col justify-between">
+              <div class="h-28 bg-gradient-to-br from-[#0f7f7b]/30 via-[#149b96]/15 to-transparent p-3.5 flex flex-col justify-between border-b border-[var(--border)]">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="px-2 py-0.5 rounded-full border ${t.free ? 'emerald-soft' : 'amber-soft'} font-bold">${t.free ? 'Free' : '₹' + t.priceInr}</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">${esc(t.duration)}</span>
+                </div>
+                <span class="text-xs font-bold brand-text">${esc(t.subject)}</span>
+              </div>
+              <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+                <div>
+                  <h2 class="text-sm font-extrabold leading-snug">${esc(t.title)}</h2>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-1">${esc(t.host)} · ${t.views} views</p>
+                </div>
+                <button type="button" onclick="showToast('Previewing: ${esc(t.title).replace(/'/g,'')}')" class="w-full py-2 rounded-full text-xs font-bold border border-[var(--border)] hover:border-[#149b96] cursor-pointer">Open Workshop</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. LEARN (19 SUBJECTS / 696 MODULES)
+    // =========================================================================
+    function viewLearn() {
+      const q = state.learnSearch.trim().toLowerCase();
+      const items = state.learnModules.filter(m =>
+        !q || m.title.toLowerCase().includes(q) || m.subject.toLowerCase().includes(q) || m.pivot.toLowerCase().includes(q)
+      );
+      return `
+        <section class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider brand-text">19 Subjects · 696 Curriculum Modules</span>
+              <h1 class="text-2xl font-extrabold mt-0.5">Learn Portal Hub</h1>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">Representative sample of structured clinical modules synced with 2025/2026 exam updates.</p>
+            </div>
+            <input type="text" value="${esc(state.learnSearch)}" oninput="state.learnSearch=this.value; renderView()" placeholder="Search subjects or topics..." class="w-full sm:w-64 rounded-full border border-[var(--border)] bg-[var(--background)] px-4 py-2 text-xs brand-ring" />
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${items.map(m => `
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-2.5 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold px-2 py-0.5 rounded-full brand-soft">${esc(m.subject)}</span>
+                  <span class="text-xs text-emerald-500 font-semibold">${esc(m.pyq)}</span>
+                </div>
+                <h2 class="text-sm font-extrabold leading-snug">${esc(m.title)}</h2>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed"><strong>Core Pivot:</strong> ${esc(m.pivot)}</p>
+              </div>
+              <button type="button" onclick="openModuleModal('${m.id}')" class="w-full py-2 rounded-full text-xs font-bold border border-[var(--border)] hover:border-[#149b96] cursor-pointer">Open Short Notes &amp; Pitfalls</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openModuleModal(id) {
+      const m = state.learnModules.find(x => x.id === id);
+      if (!m) return;
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full brand-soft">${esc(m.subject)}</span>
+            <button type="button" onclick="closeModal()" class="text-xs font-bold px-2 py-1 border border-[var(--border)] rounded-lg cursor-pointer">✕</button>
+          </div>
+          <h2 class="text-base font-extrabold">${esc(m.title)}</h2>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 text-xs space-y-1">
+            <div class="font-bold brand-text">Core Clinical Pivot</div>
+            <p class="text-[var(--muted-foreground)]">${esc(m.pivot)}</p>
+          </div>
+          <div class="rounded-xl border amber-soft p-3.5 text-xs space-y-1">
+            <div class="font-bold">High-Yield Exam Pitfall</div>
+            <p class="text-[var(--muted-foreground)]">${esc(m.pitfall)}</p>
+          </div>
+          <div class="flex justify-between items-center pt-1">
+            <span class="text-xs text-emerald-500 font-semibold">${esc(m.pyq)}</span>
+            <button type="button" onclick="closeModal(); navigate('assess')" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Practice Quiz →</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 6. ASSESS (INTERACTIVE MCQ QUIZ)
+    // =========================================================================
+    function viewAssess() {
+      const answered = Object.keys(state.quizAnswers).length;
+      const correct = state.quizQuestions.filter(q => state.quizAnswers[q.id] === q.correct).length;
+      return `
+        <section class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider brand-text">Adaptive Assessment Suite</span>
+            <h1 class="text-2xl font-extrabold mt-0.5">Assess Portal &amp; Live Sample Quiz</h1>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">Click an option to test instant rationales &amp; direct routing back to source modules.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3.5 py-2 rounded-full border border-[var(--border)] bg-[var(--background)] font-mono text-xs font-bold">Score: ${correct} / ${answered} (${state.quizQuestions.length} total)</span>
+            <button type="button" onclick="state.quizAnswers={}; renderView()" class="px-3.5 py-2 rounded-full text-xs font-semibold border border-[var(--border)] cursor-pointer hover:border-[#149b96]">Reset</button>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${state.quizQuestions.map((q, idx) => {
+            const picked = state.quizAnswers[q.id];
+            const done = picked !== undefined;
+            return `
+              <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-bold px-2 py-0.5 rounded-full brand-soft">Q${idx + 1} · ${esc(q.subject)}</span>
+                  <span class="text-[var(--muted-foreground)] font-semibold">${esc(q.tag)}</span>
+                </div>
+                <p class="text-sm font-bold leading-snug">${esc(q.prompt)}</p>
+                <div class="space-y-1.5">
+                  ${q.options.map((opt, oi) => {
+                    let cls = 'border-[var(--border)] bg-[var(--background)] hover:border-[#149b96]';
+                    if (done) {
+                      if (oi === q.correct) cls = 'emerald-soft border';
+                      else if (oi === picked) cls = 'rose-soft border';
+                      else cls = 'border-[var(--border)] opacity-60';
+                    }
+                    return `<button type="button" ${done ? 'disabled' : ''} onclick="state.quizAnswers['${q.id}']=${oi}; renderView()" class="w-full text-left px-3 py-2 rounded-xl border text-xs font-medium cursor-pointer transition-colors ${cls}">${esc(opt)}</button>`;
+                  }).join('')}
+                </div>
+                ${done ? `
+                  <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-xs space-y-1.5">
+                    <div class="font-bold ${picked === q.correct ? 'text-emerald-500' : 'text-rose-500'}">${picked === q.correct ? '✓ Correct' : '✕ Review Concept'}</div>
+                    <p class="text-[var(--muted-foreground)]">${esc(q.rationale)}</p>
+                    <button type="button" onclick="openModuleModal('${q.moduleId}')" class="brand-text font-bold hover:underline cursor-pointer">Open Source Module →</button>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-extrabold">Weekly Saturday Live NEET PG GT</div>
+              <div class="text-xs text-[var(--muted-foreground)]">12 AM – 11 PM IST · Free community entry</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold emerald-soft border">Open</span>
+          </div>
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-extrabold">Weekly Sunday Live INICET GT</div>
+              <div class="text-xs text-[var(--muted-foreground)]">12 AM – 11 PM IST · Multi-module routing</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold blue-soft border">Open</span>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // 7. PROFILE & VERIFICATION GATE DEMO
+    // =========================================================================
+    function viewProfile() {
+      return `
+        <section class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider brand-text">Identity &amp; Trust Moat</span>
+            <h1 class="text-2xl font-extrabold mt-0.5">Interactive Verification Gate</h1>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">Switch your active tier below to see badges, feed posting, and Discussion/Tutorial hosting lock or unlock across the entire demo.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            ${[
+              [0, '0★ Common Public', 'Untagged viewer. Can browse, learn, take quizzes, and comment respectfully. Cannot host sessions.', 'neutral-soft'],
+              [1, '1★ Unverified Self-Declared Contributor', 'General ID check + self-declaration. Neutral badge ONLY — NO clinical color tag, NO session hosting.', 'amber-soft'],
+              [3, '3★ Verified Medical Professional', 'Approved NMC / Registry / ORCID review. Unlocks clinical role color badge + Discussion & Tutorial hosting.', 'emerald-soft']
+            ].map(([tier, title, desc, cls]) => `
+              <button type="button" onclick="state.userTier=${tier}; renderNav(); renderView(); showToast('Switched active demo tier to ${tier}★')" class="text-left rounded-2xl border-2 p-4 cursor-pointer transition-all space-y-1.5 ${state.userTier === tier ? 'border-[#149b96] bg-[#0f7f7b]/10' : 'border-[var(--border)] bg-[var(--background)] hover:border-[#149b96]/50'}">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold">${title}</span>
+                  ${state.userTier === tier ? '<span class="text-xs font-bold brand-text">ACTIVE</span>' : ''}
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${desc}</p>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- UIDAI OVSE Hygiene Demo -->
+        <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <h2 class="text-base font-extrabold">Test Authentic ID Submission (UIDAI OVSE Hygiene)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Try typing a raw 12-digit Aadhaar number (e.g. <code>1234 5678 9012</code>) to verify our server rejects it with <code>400 RAW_AADHAAR_NOT_ACCEPTED</code>. Try a registry ID (e.g. <code>NMC-REG-2024-88214</code>) to queue <code>202 pending_review</code>.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <input id="ver-id-input" type="text" placeholder="Enter registry ID or test 12-digit Aadhaar..." class="flex-1 min-w-[220px] rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs font-mono brand-ring" />
+            <button type="button" onclick="testVerifyId()" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Submit for Review</button>
+          </div>
+          <div id="ver-result" class="hidden rounded-xl border p-3 text-xs"></div>
+          ${state.pendingVerification ? `<p class="text-xs text-emerald-500 font-semibold">Queued in demo: ${esc(state.pendingVerification)} (never auto-granted on regex alone).</p>` : ''}
+        </section>
+      `;
+    }
+
+    function testVerifyId() {
+      const raw = document.getElementById('ver-id-input').value.trim();
+      const box = document.getElementById('ver-result');
+      box.classList.remove('hidden');
+      const digits = raw.replace(/[\s-]/g, '');
+      if (/^\d{12}$/.test(digits) || /aadhaar/i.test(raw)) {
+        box.className = 'rounded-xl border rose-soft p-3 text-xs font-semibold';
+        box.innerHTML = '<strong>400 · RAW_AADHAAR_NOT_ACCEPTED</strong> — Raw Aadhaar numbers and unredacted ID scans are strictly rejected under UIDAI OVSE hygiene. Use DigiLocker / Offline XML or a medical registry ID.';
+        return;
+      }
+      if (raw.length < 6) {
+        box.className = 'rounded-xl border amber-soft p-3 text-xs font-semibold';
+        box.textContent = 'Enter a valid medical registry or ORCID identifier (6+ chars).';
+        return;
+      }
+      state.pendingVerification = raw.slice(0, 4) + '•••• (status: pending_review)';
+      box.className = 'rounded-xl border blue-soft p-3 text-xs font-semibold';
+      box.innerHTML = '<strong>202 · pending_review</strong> — ID hashed server-side with CSPRNG salt and queued for async registry/ORCID/admin review. Clinical badges are NEVER auto-granted.';
+    }
+
+    // =========================================================================
+    // 8. RESEARCH & R&D HUB (PHASE 3 DEMO)
+    // =========================================================================
+    function viewResearch() {
+      return `
+        <section class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border purple-soft">Research &amp; R&amp;D Hub · Phase 3 Preview</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border emerald-soft">Zero Ads · Human-in-the-Loop</span>
+          </div>
+          <h1 class="text-2xl font-extrabold">Evidence Translation for Clinicians &amp; Public</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Auto-ingests PubMed, ClinicalTrials.gov v2, and medRxiv. AI drafts Plain-Language Summaries labeled <em>Pending 3★ Review</em> until approved by a verified clinician.</p>
+        </section>
+
+        <div class="space-y-4">
+          ${state.researchPapers.map(r => `
+            <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="font-bold px-2 py-0.5 rounded-full border blue-soft">${esc(r.source)}</span>
+                  <span class="font-semibold px-2 py-0.5 rounded-full border ${r.preprint ? 'amber-soft' : 'emerald-soft'}">${esc(r.tier)}</span>
+                  <span class="font-mono text-[var(--muted-foreground)]">${esc(r.doi)}</span>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${r.status === 'approved' ? 'emerald-soft' : 'amber-soft'}">
+                  ${r.status === 'approved' ? '✓ 3★ Clinician Approved' : 'AI-Drafted · Pending 3★ Review'}
+                </span>
+              </div>
+
+              ${r.preprint ? `<div class="rounded-xl border amber-soft px-3 py-2 text-xs font-semibold">⚠ Preprint Caution: Not yet peer-reviewed. Do not use to direct patient care.</div>` : ''}
+
+              <h2 class="text-base font-extrabold">${esc(r.title)}</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1">
+                  <div class="font-bold brand-text">Clinician Brief</div>
+                  <p class="text-[var(--muted-foreground)] leading-relaxed">${esc(r.clinicianNote)}</p>
+                </div>
+                <div class="rounded-xl border ${r.status === 'approved' ? 'emerald-soft' : 'amber-soft'} p-3.5 space-y-2">
+                  <div class="font-bold">What This Means for People (PLS)</div>
+                  <p class="text-[var(--muted-foreground)] leading-relaxed">${r.status === 'approved' ? esc(r.approvedPls) : esc(r.aiDraftPls)}</p>
+                  ${r.status === 'approved'
+                    ? `<div class="text-xs font-semibold">Signed off by ${esc(r.reviewer)}</div>`
+                    : `<button type="button" onclick="approveResearch('${r.id}')" class="px-3 py-1 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">${canHost() ? 'Sign Off as 3★ Reviewer' : 'Preview 3★ Sign-Off (Switch Tier)'}</button>`}
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function approveResearch(id) {
+      if (!canHost()) {
+        showToast('Switch to 3★ Verified Clinician in Profile to approve AI-drafted summaries!');
+        navigate('profile');
+        return;
+      }
+      const r = state.researchPapers.find(x => x.id === id);
+      if (r) {
+        r.status = 'approved';
+        r.reviewer = 'Dr. Demo Reviewer (3★)';
+        renderView();
+        showToast('Plain-Language Summary approved & published with reviewer stamp!');
+      }
+    }
+
+    // =========================================================================
+    // 9. DRUG SAFETY FEED (STRICTLY AD-FREE)
+    // =========================================================================
+    function viewDrugs() {
+      const q = state.drugSearch.trim().toLowerCase();
+      const items = state.drugAlerts.filter(a => {
+        if (state.drugRegion !== 'ALL' && a.region !== state.drugRegion) return false;
+        if (q && !(a.drug + ' ' + a.batch + ' ' + a.authority + ' ' + a.reason).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      return `
+        <section class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border rose-soft">Drug Safety &amp; Pharmacovigilance</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border emerald-soft">✓ Strictly Ad-Free · Zero Pharma Sponsorship</span>
+          </div>
+          <h1 class="text-2xl font-extrabold">Global Drug Safety &amp; Regulatory Feed</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Batch-specific recalls and safety signals scoped by jurisdiction, paired with direct links to official national ADR reporting portals.</p>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[['ALL','All Regions'],['IN','India (CDSCO/PvPI)'],['US','US (FDA)'],['GLOBAL','Global (WHO)'],['UK','UK (MHRA)'],['EU','EU (EMA)']].map(([k, lbl]) => `
+                <button type="button" onclick="state.drugRegion='${k}'; renderView()" class="px-3 py-1 rounded-full text-xs font-semibold border cursor-pointer ${state.drugRegion === k ? 'brand-bg text-white border-transparent' : 'border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]'}">${lbl}</button>
+              `).join('')}
+            </div>
+            <input type="text" value="${esc(state.drugSearch)}" oninput="state.drugSearch=this.value; renderView()" placeholder="Search drug or batch #..." class="w-full sm:w-56 rounded-full border border-[var(--border)] bg-[var(--background)] px-3.5 py-1.5 text-xs brand-ring" />
+          </div>
+        </section>
+
+        <div class="rounded-xl border amber-soft px-4 py-2.5 text-xs">
+          Informational only — PULSE Med is not an ADR intake portal. Always report suspected adverse drug reactions to your official national portal (PvPI, MedWatch, Yellow Card, EMA).
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${items.map(a => `
+            <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                <span class="font-bold px-2 py-0.5 rounded-full border blue-soft">${esc(a.region)}</span>
+                <span class="font-bold px-2 py-0.5 rounded-full border rose-soft">${esc(a.priority)}</span>
+                <span class="font-bold px-2 py-0.5 rounded-full border amber-soft">${esc(a.schedule)}</span>
+                <span class="text-[var(--muted-foreground)] font-semibold">${esc(a.authority)}</span>
+              </div>
+              <h2 class="text-base font-extrabold">${esc(a.drug)}</h2>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-xs">
+                <div class="font-bold uppercase tracking-wider text-[var(--muted-foreground)]">Affected Lot / Batch Number(s) Only</div>
+                <div class="font-mono font-bold mt-1">${esc(a.batch)}</div>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)]">${esc(a.reason)}</p>
+              <p class="text-xs"><strong>Clinical Action:</strong> ${esc(a.action)}</p>
+              <div class="pt-2 border-t border-[var(--border)] flex justify-end">
+                <a href="${esc(a.adrUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full text-xs font-bold border emerald-soft hover:opacity-90">${esc(a.adrLabel)} ↗</a>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. MEDICAL CARE / TOURISM (INDIA-INBOUND)
+    // =========================================================================
+    function viewCare() {
+      return `
+        <section class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border emerald-soft">Medical Care &amp; Tourism · Phase 4 Preview</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border neutral-soft">Neutral Discovery · No Escrow / No Visa Promises</span>
+          </div>
+          <h1 class="text-2xl font-extrabold">India-Inbound Accredited Care Directory</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Campus-scoped NABH / JCI / ABDM HFR accreditation display, indicative package ranges, and direct inquiry routing with DPDP/GDPR Art. 9 consent.</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="https://indianvisaonline.gov.in/evisa/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white">Official e-Medical Visa Portal ↗</a>
+            <a href="https://nabh.co/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full text-xs font-bold border border-[var(--border)] bg-[var(--background)] hover:border-[#149b96]">Verify Accreditation at NABH.co ↗</a>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${state.hospitals.map(h => `
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex flex-wrap gap-1">
+                  ${h.accreditations.map(ac => `<span class="text-xs font-bold px-2 py-0.5 rounded-full border emerald-soft">${esc(ac)}</span>`).join('')}
+                </div>
+                <h2 class="text-base font-extrabold leading-snug">${esc(h.name)}</h2>
+                <p class="text-xs font-semibold brand-text">${esc(h.city)}</p>
+                <p class="text-xs text-[var(--muted-foreground)]"><strong>Specialties:</strong> ${h.specialties.map(esc).join(' · ')}</p>
+                <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-xs">
+                  <div class="font-bold">Indicative Range (Sample)</div>
+                  <div class="text-[var(--muted-foreground)] mt-0.5">${esc(h.indicativeCost)}</div>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]">${esc(h.note)}</p>
+              </div>
+              <button type="button" onclick="openCareInquiry('${esc(h.name).replace(/'/g,'')}')" class="w-full py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Send Direct Inquiry</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function openCareInquiry(name) {
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-extrabold">Direct Inquiry — ${esc(name)}</h2>
+            <button type="button" onclick="closeModal()" class="text-xs font-bold px-2 py-1 border border-[var(--border)] rounded-lg cursor-pointer">✕</button>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">Routed neutrally to the hospital international desk. No payment escrow or visa guarantee is provided by PULSE Med.</p>
+          <input id="inq-proc" type="text" placeholder="Specialty or procedure of interest..." class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs brand-ring" />
+          <label class="flex items-start gap-2 text-xs cursor-pointer rounded-xl border blue-soft p-3">
+            <input id="inq-consent" type="checkbox" class="mt-0.5 accent-[#0f7f7b]" />
+            <span>I consent under DPDP / GDPR Art. 9 to share this inquiry summary directly with the selected hospital campus (never sold or brokered).</span>
+          </label>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs border border-[var(--border)] cursor-pointer">Cancel</button>
+            <button type="button" onclick="if(!document.getElementById('inq-consent').checked){showToast('Check consent box first.');return;} closeModal(); showToast('Demo inquiry sent with explicit DPDP/GDPR Art. 9 consent log!');" class="px-4 py-2 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Submit Inquiry</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 11. TRUST & GRIEVANCE DESK (IT RULES 2026)
+    // =========================================================================
+    function viewTrust() {
+      return `
+        <section class="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-2">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border amber-soft">IT Rules 2026 (G.S.R. 120(E)) &amp; DPDP Rules 2025</span>
+          <h1 class="text-2xl font-extrabold">Trust, Moderation &amp; Grievance Desk</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">Resident Grievance Officer (India) · Pre-launch appointment required before public launch · Automated SLA deadline tracking.</p>
+        </section>
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="rounded-2xl border rose-soft p-4 space-y-1"><div class="text-lg font-extrabold font-mono">2-hour</div><div class="font-bold">NCII / CSAM / Severe Harm</div></div>
+          <div class="rounded-2xl border amber-soft p-4 space-y-1"><div class="text-lg font-extrabold font-mono">3-hour</div><div class="font-bold">Synthetic Media (SGI) / Legal Order</div></div>
+          <div class="rounded-2xl border blue-soft p-4 space-y-1"><div class="text-lg font-extrabold font-mono">36-hour</div><div class="font-bold">Misinformation / Undisclosed Promo</div></div>
+          <div class="rounded-2xl border emerald-soft p-4 space-y-1"><div class="text-lg font-extrabold font-mono">7-day</div><div class="font-bold">24h Ack · General Grievance</div></div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+            <h2 class="text-base font-extrabold">File a Safety or Grievance Report</h2>
+            <select id="grv-cat" class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs">
+              ${Object.entries(SLA_MAP).map(([k, v]) => `<option value="${k}">${v.label} (${v.sla})</option>`).join('')}
+            </select>
+            <input id="grv-target" type="text" placeholder="Post / account / URL reference..." class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs brand-ring" />
+            <textarea id="grv-desc" rows="3" placeholder="Describe the issue..." class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs brand-ring"></textarea>
+            <button type="button" onclick="submitGrievance()" class="w-full py-2.5 rounded-full text-xs font-bold brand-bg text-white cursor-pointer">Submit Report &amp; Compute SLA</button>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+            <h2 class="text-base font-extrabold">Demo Moderation SLA Queue</h2>
+            <div class="space-y-2.5">
+              ${state.reports.map(r => `
+                <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-xs space-y-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-mono font-bold">${esc(r.id)}</span>
+                    <span class="px-2 py-0.5 rounded-full border amber-soft font-bold">${esc(r.sla)}</span>
+                  </div>
+                  <div class="font-bold">${esc(r.category)}</div>
+                  <div class="text-[var(--muted-foreground)]">${esc(r.target)} · Status: ${esc(r.status)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openReportFor(title) {
+      navigate('trust');
+      setTimeout(() => {
+        const el = document.getElementById('grv-target');
+        if (el) el.value = title;
+      }, 60);
+    }
+
+    function submitGrievance() {
+      const catKey = document.getElementById('grv-cat').value;
+      const target = document.getElementById('grv-target').value.trim() || 'Unspecified Item';
+      const meta = SLA_MAP[catKey];
+      const id = 'GRV-2026-' + Math.floor(200 + Math.random() * 799);
+      const due = new Date(Date.now() + meta.hours * 3600 * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+      state.reports.unshift({
+        id,
+        category: meta.label,
+        sla: meta.sla,
+        status: 'Queued (Demo)',
+        target,
+        due
+      });
+      renderView();
+      showToast(`Ticket ${id} created with ${meta.sla}!`);
+    }
+
+    // Theme persistence (works standalone in any browser)
+    const THEMES = ["dark", "light", "sepia"];
+    function applyTheme(mode) {
+      const m = THEMES.includes(mode) ? mode : "dark";
+      document.documentElement.setAttribute("data-theme", m);
+      try { localStorage.setItem("pulse_demo_theme", m); } catch {}
+      const btn = document.getElementById("theme-toggle-btn");
+      if (btn) btn.textContent = m === "dark" ? "Dark" : m === "light" ? "Light" : "Sepia";
+    }
+    function cycleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+      applyTheme(next);
+    }
+    try { applyTheme(localStorage.getItem("pulse_demo_theme") || "dark"); } catch { applyTheme("dark"); }
+
+    // Initialize
+    renderNav();
+    renderView();
+  </script>
+</body>
+</html>
